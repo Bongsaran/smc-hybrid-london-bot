@@ -1,0 +1,124 @@
+name: V4 London Signal Bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run chart & V4 strategy check without Telegram or state writes"
+        required: false
+        default: false
+        type: boolean
+      test_telegram:
+        description: "Send 1 test message to Telegram to verify Token/Chat ID"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v4-london-signal-bot-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run-signal-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run V4 Signal Bot
+        env:
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_TEST_TELEGRAM: ${{ inputs.test_telegram }}
+        run: |
+          if [ "${INPUT_TEST_TELEGRAM}" = "true" ]; then
+            python main.py --test-telegram
+          elif [ "${INPUT_DRY_RUN}" = "true" ]; then
+            python main.py --dry-run
+          else
+            python main.py
+          fi
+
+      - name: Commit and push updated state files
+        if: ${{ (success() || failure()) && inputs.dry_run != true && inputs.dry_run != 'true' && inputs.test_telegram != true && inputs.test_telegram != 'true' }}
+        run: |
+          changed_files=()
+          for f in state/bot_state.json state/h1_cache.json; do
+            if [ -n "$(git status --porcelain -- "$f")" ]; then
+              changed_files+=("$f")
+            fi
+          done
+
+          if [ "${#changed_files[@]}" -eq 0 ]; then
+            echo "No changes in state/bot_state.json or state/h1_cache.json. Skipping commit."
+            exit 0
+          fi
+
+          snap_dir="$(mktemp -d)"
+          trap 'rm -rf "$snap_dir"' EXIT
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for f in "${changed_files[@]}"; do
+            if [ -e "$f" ]; then
+              mkdir -p "$snap_dir/$(dirname "$f")"
+              cp -p "$f" "$snap_dir/$f"
+              git add -- "$f"
+            elif git ls-files --error-unmatch "$f" >/dev/null 2>&1; then
+              git add -- "$f"
+            fi
+          done
+
+          if git diff --cached --quiet; then
+            echo "No staged changes in state files. Skipping commit."
+            exit 0
+          fi
+
+          git commit -m "chore(state): update V4 bot state [skip ci]"
+
+          pushed=false
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME}"
+            for f in "${changed_files[@]}"; do
+              if [ -e "$snap_dir/$f" ]; then
+                cp -p "$snap_dir/$f" "$f"
+                git add -- "$f"
+              fi
+            done
+            if ! git diff --cached --quiet; then
+              git commit --amend --no-edit
+            fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              pushed=true
+              break
+            fi
+            echo "Push race detected (attempt ${attempt}/3); retrying pull --rebase..."
+            sleep 2
+          done
+
+          if [ "${pushed}" != "true" ]; then
+            echo "Failed to push state files after 3 rebase attempts."
+            exit 1
+          fi

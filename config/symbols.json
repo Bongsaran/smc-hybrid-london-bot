@@ -1,0 +1,22 @@
+{
+  "paper_mode": false,
+  "account_balance": 1500,
+  "account_currency": "USC",
+  "fixed_lot_override": 0.01,
+  "risk_percent": 1.0,
+  "symbols": [
+    {
+      "symbol": "XAUUSD",
+      "broker_symbol": "XAUUSD.c",
+      "data_symbol": "XAU/USD",
+      "enabled": true,
+      "digits": 2,
+      "default_spread": 0.25,
+      "usc_per_dollar_per_001_lot": 1.0,
+      "start_hour_server": 8,
+      "end_hour_server": 11,
+      "skip_friday": true,
+      "target_rr": 4.0
+    }
+  ]
+}

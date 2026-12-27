@@ -1,0 +1,3991 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>SMC Multi-Symbol Journal — V4 Suite</title>
+  <style>
+    :root {
+      --bg-base: #0b1120;
+      --bg-card: #111827;
+      --bg-elevated: #1e293b;
+      --bg-input: #0f172a;
+      --border: #334155;
+      --border-subtle: #1f2937;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.15);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --slate-soft: rgba(148, 163, 184, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      color-scheme: dark;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top, 0px) 0 calc(28px + env(safe-area-inset-bottom, 0px)) 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Sarabun", "Noto Sans Thai", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 45%), var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* CRITICAL iOS Safari No-Zoom Rule: All inputs/selects/textareas MUST be >= 16px */
+    input, select, textarea, button {
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 14px 36px;
+    }
+
+    /* Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 2px 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .suite-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.06s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    /* Primary Symbol Tabs */
+    .tabs-bar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 8px 0 10px;
+      margin: 0 -14px 12px;
+      padding-left: 14px;
+      padding-right: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .symbol-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .symbol-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .tab-count {
+      font-size: 0.76rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(56, 189, 248, 0.28);
+      color: #e0f2fe;
+    }
+
+    .tab-add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px dashed var(--accent);
+      background: rgba(56, 189, 248, 0.07);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* Filter & Symbol Meta Strip */
+    .context-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .symbol-meta-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .strategy-tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .filter-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-inline label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .select-compact {
+      min-height: 38px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 16px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Forward Test Progress (30 Trades) */
+    .progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .progress-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-item.clickable {
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .progress-item.clickable:hover {
+      border-color: var(--accent);
+    }
+
+    .progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+
+    .progress-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .progress-pct {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .progress-pct.done {
+      color: var(--green);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.done {
+      background: linear-gradient(90deg, #059669, #10b981);
+    }
+
+    /* Core Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .stat-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 0.73rem;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .val-pos {
+      color: var(--green);
+    }
+
+    .val-neg {
+      color: var(--red);
+    }
+
+    .val-neutral {
+      color: var(--text-main);
+    }
+
+    .val-amber {
+      color: var(--amber);
+    }
+
+    /* Equity Curve SVG */
+    .chart-box {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .chart-empty {
+      padding: 32px 14px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .equity-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Execution Stats Strip */
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .exec-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .exec-box {
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .exec-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .exec-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Quick Mobile Entry Form */
+    .form-card.editing-mode {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), var(--shadow);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .row-2-stack-xs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 24px;
+      flex-wrap: wrap;
+    }
+
+    .row-2 > .field > .field-label,
+    .row-3 > .field > .field-label {
+      display: flex;
+      align-items: center;
+      min-height: 24px;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 1px 4px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: underline;
+      min-height: 24px;
+    }
+
+    .field-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .input-ctrl {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="datetime-local"].input-ctrl {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .input-ctrl:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+
+    .input-ctrl:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Segmented & Pill Tap Controls */
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .seg-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex: 1 1 auto;
+    }
+
+    .pill-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .pill-btn.dir-buy.active,
+    .pill-btn.out-win.active {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #6ee7b7;
+    }
+
+    .pill-btn.dir-sell.active,
+    .pill-btn.out-loss.active {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fda4af;
+    }
+
+    .pill-btn.out-news.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: #fcd34d;
+    }
+
+    .pill-btn.out-exec.active {
+      background: var(--slate-soft);
+      border-color: #94a3b8;
+      color: #f1f5f9;
+    }
+
+    .badge-chip {
+      flex: 0 1 auto;
+      border-radius: 999px;
+      padding: 7px 13px;
+      min-height: 40px;
+      font-size: 0.84rem;
+    }
+
+    .badge-chip.active {
+      background: rgba(168, 85, 247, 0.18);
+      border-color: #c084fc;
+      color: #f3e8ff;
+    }
+
+    /* Auto Strategy Bind Pill in Form */
+    .auto-strategy-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-size: 0.84rem;
+      margin-top: 4px;
+    }
+
+    /* Net USC + Instant Realized R Box */
+    .net-r-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 460px) {
+      .net-r-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .net-input-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .sign-toggle-btn {
+      min-width: 48px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .realized-r-box {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .realized-r-caption {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .realized-r-val {
+      font-size: 1.18rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quick-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .preset-chip {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .preset-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #ffffff;
+    }
+
+    .form-error {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--red-soft);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fecdd3;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .form-submit-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-submit-row .btn-primary {
+      flex: 1 1 200px;
+      min-height: 48px;
+      font-size: 1rem;
+    }
+
+    /* Trade History List */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .trade-card {
+      padding: 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .trade-card.win {
+      border-left: 4px solid var(--green);
+    }
+
+    .trade-card.loss {
+      border-left: 4px solid var(--red);
+    }
+
+    .trade-card.news {
+      border-left: 4px solid var(--amber);
+    }
+
+    .trade-card.exec {
+      border-left: 4px solid #64748b;
+      opacity: 0.92;
+    }
+
+    .trade-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .trade-id-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .sym-pill {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .dir-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .dir-tag.buy {
+      background: var(--green-soft);
+      color: #6ee7b7;
+    }
+
+    .dir-tag.sell {
+      background: var(--red-soft);
+      color: #fda4af;
+    }
+
+    .out-tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .out-tag.WIN {
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .out-tag.LOSS {
+      background: var(--red-soft);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+    }
+
+    .out-tag.NEWS_CLOSE {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    .out-tag.MISSED_ENTRY,
+    .out-tag.CANCELED {
+      background: var(--slate-soft);
+      color: #cbd5e1;
+    }
+
+    .trade-pnl {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trade-r {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .trade-usc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .trade-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .mini-badge {
+      display: inline-flex;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      background: rgba(168, 85, 247, 0.16);
+      color: #e9d5ff;
+      border: 1px solid rgba(192, 132, 252, 0.3);
+    }
+
+    .trade-notes {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.5);
+      padding: 6px 9px;
+      border-radius: 7px;
+      word-break: break-word;
+    }
+
+    .trade-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(51, 65, 85, 0.4);
+      flex-wrap: wrap;
+    }
+
+    .trade-time {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+    }
+
+    .trade-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Backup & Portability Section */
+    .backup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .backup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .storage-note {
+      margin-top: 10px;
+      font-size: 0.77rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    code.key-pill {
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-input);
+      color: var(--accent);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.76);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .modal-desc {
+      margin: 0 0 14px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-title-row">
+          <h1 class="brand-title">SMC Multi-Symbol Journal</h1>
+          <span class="suite-badge">V4 Suite</span>
+        </div>
+        <p class="brand-sub">บันทึกผลการเทรด EA ชุดใหม่ (วัดผล R-Multiple &amp; USC แยกตามคู่เงิน)</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-jump-form">+ จดบันทึกด่วน</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-jump-backup">Backup / CSV</button>
+      </div>
+    </header>
+
+    <!-- Primary Symbol Tabs -->
+    <nav class="tabs-bar-wrap" aria-label="ตัวเลือกคู่เงิน">
+      <div class="symbol-tabs" id="symbol-tabs" role="tablist"></div>
+      <div class="context-strip">
+        <div class="symbol-meta-info" id="symbol-meta-info"></div>
+        <div class="filter-inline">
+          <label for="filter-strategy">กลยุทธ์:</label>
+          <select id="filter-strategy" class="select-compact">
+            <option value="ALL">ทุกกลยุทธ์</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Forward Test Progress (30 Filled Trades per Symbol) -->
+    <section class="card" aria-labelledby="progress-heading">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="progress-heading">ความคืบหน้า Forward Test (30 ไม้)</h2>
+          <div class="card-subtitle">นับเฉพาะไม้ที่เข้าออเดอร์จริง (WIN / LOSS / NEWS_CLOSE)</div>
+        </div>
+      </div>
+      <div class="progress-list" id="forward-progress-list"></div>
+    </section>
+
+    <!-- Core Filled Performance Stats -->
+    <section class="card" aria-labelledby="stats-heading">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="stats-heading">สถิติหลัก (เฉพาะไม้ที่ Filled จริง)</h2>
+          <div class="card-subtitle" id="stats-scope-label">ภาพรวมพอร์ต • ทุกกลยุทธ์</div>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Total R</span>
+          <span class="stat-value val-neutral" id="stat-total-r">0.00 R</span>
+          <span class="stat-sub" id="stat-filled-sub">0 ไม้ Filled</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Expectancy (R/ไม้)</span>
+          <span class="stat-value val-neutral" id="stat-expectancy">0.00 R</span>
+          <span class="stat-sub">ค่าคาดหวังต่อ 1 ไม้</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Win Rate (%)</span>
+          <span class="stat-value val-neutral" id="stat-winrate">0.0%</span>
+          <span class="stat-sub" id="stat-wl-sub">ชนะ 0 / แพ้ 0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Profit Factor</span>
+          <span class="stat-value val-neutral" id="stat-pf">—</span>
+          <span class="stat-sub" id="stat-pf-sub">+0.00R / -0.00R</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Max Drawdown (R)</span>
+          <span class="stat-value val-neutral" id="stat-max-dd">0.00 R</span>
+          <span class="stat-sub">ขาดทุนสะสมสูงสุดจากจุดพีค</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">แพ้ติดกันสูงสุด</span>
+          <span class="stat-value val-neutral" id="stat-max-consec-loss">0 ไม้</span>
+          <span class="stat-sub">Max Consecutive Losses</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">กำไรสุทธิ (USC)</span>
+          <span class="stat-value val-neutral" id="stat-net-usc">0.00 USC</span>
+          <span class="stat-sub">ยอดเงินจริงรวมทุกไม้ที่ Filled</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">ข่าวแดง (NEWS_CLOSE)</span>
+          <span class="stat-value val-neutral" id="stat-news-count">0 ไม้</span>
+          <span class="stat-sub" id="stat-wait-sub">เวลารอติดเฉลี่ย: —</span>
+        </div>
+      </div>
+
+      <!-- Equity Curve (R) -->
+      <div style="margin-top: 14px;">
+        <div class="field-label-row" style="margin-bottom: 6px;">
+          <span class="field-label">กราฟ Equity Curve (หน่วย R)</span>
+          <span class="card-subtitle" id="equity-peak-label">Peak: 0.00 R • ปัจจุบัน: 0.00 R</span>
+        </div>
+        <div class="chart-box" id="equity-chart-container"></div>
+      </div>
+    </section>
+
+    <!-- Separate Execution Stats (MISSED_ENTRY & CANCELED excluded from WR/Expectancy) -->
+    <section class="card" aria-labelledby="exec-heading">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="exec-heading">สถิติ Execution (แยกต่างหาก)</h2>
+          <div class="card-subtitle">MISSED_ENTRY และ CANCELED ไม่ถูกนำไปหาร Win Rate หรือ Expectancy</div>
+        </div>
+      </div>
+      <div class="exec-grid">
+        <div class="exec-box">
+          <div class="exec-label">สัญญาณทั้งหมด</div>
+          <div class="exec-val" id="exec-total">0</div>
+        </div>
+        <div class="exec-box">
+          <div class="exec-label">เข้าเทรดจริง (Filled)</div>
+          <div class="exec-val val-pos" id="exec-filled">0 (0.0%)</div>
+        </div>
+        <div class="exec-box">
+          <div class="exec-label">MISSED_ENTRY</div>
+          <div class="exec-val val-amber" id="exec-missed">0</div>
+        </div>
+        <div class="exec-box">
+          <div class="exec-label">CANCELED (C1-C4)</div>
+          <div class="exec-val" id="exec-canceled">0</div>
+        </div>
+        <div class="exec-box">
+          <div class="exec-label">มัธยฐานเวลารอติด</div>
+          <div class="exec-val" id="exec-median-wait">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15-Second Quick Mobile Entry Form -->
+    <section class="card form-card" id="entry-form-card" aria-labelledby="form-heading">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="form-heading">จดบันทึกผลการเทรดด่วน</h2>
+          <div class="card-subtitle" id="form-mode-subtitle">ออกแบบสำหรับกรอกบนมือถือจบใน 15 วินาที</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-cancel-edit">ยกเลิกแก้ไข</button>
+      </div>
+
+      <form id="trade-form" class="form-grid" novalidate>
+        <input type="hidden" id="f-edit-id" value="" />
+
+        <!-- Date/Time & Symbol -->
+        <div class="row-2 row-2-stack-xs">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="f-timestamp">วันที่ / เวลา</label>
+              <button type="button" class="link-btn" id="btn-now-ts">ตอนนี้</button>
+            </div>
+            <input type="datetime-local" id="f-timestamp" class="input-ctrl" required />
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="f-symbol">คู่เงิน (Symbol)</label>
+              <span style="display: inline-flex; gap: 8px; align-items: center;">
+                <button type="button" class="link-btn" id="btn-form-edit-symbol">ตั้งค่าคู่เงิน</button>
+                <button type="button" class="link-btn" id="btn-form-add-symbol">+ เพิ่มคู่เงิน</button>
+              </span>
+            </div>
+            <select id="f-symbol" class="input-ctrl"></select>
+            <div class="auto-strategy-bar">
+              <span>กลยุทธ์: <strong id="f-strategy-badge">V4_London</strong></span>
+              <button type="button" class="link-btn" id="btn-toggle-strategy-edit">แก้ไข</button>
+            </div>
+            <div id="strategy-edit-wrap" class="hidden" style="margin-top: 5px;">
+              <input
+                type="text"
+                id="f-strategy"
+                class="input-ctrl"
+                list="strategy-datalist"
+                placeholder="ชื่อกลยุทธ์ เช่น V4_London"
+              />
+              <datalist id="strategy-datalist"></datalist>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direction -->
+        <div class="field">
+          <span class="field-label">ทิศทาง (Direction)</span>
+          <div class="seg-row" id="direction-group">
+            <button type="button" class="pill-btn dir-buy active" data-direction="BUY">BUY</button>
+            <button type="button" class="pill-btn dir-sell" data-direction="SELL">SELL</button>
+          </div>
+        </div>
+
+        <!-- Context Source -->
+        <div class="field">
+          <span class="field-label">Context Source</span>
+          <div class="chips-wrap" id="context-group">
+            <button type="button" class="pill-btn active" data-context="H1_FVG">H1_FVG</button>
+            <button type="button" class="pill-btn" data-context="H1_OB">H1_OB</button>
+            <button type="button" class="pill-btn" data-context="PD_Sweep">PD_Sweep</button>
+            <button type="button" class="pill-btn" data-context="H1_Sweep">H1_Sweep</button>
+            <button type="button" class="pill-btn" data-context="อื่นๆ">อื่นๆ</button>
+          </div>
+        </div>
+
+        <!-- Trigger -->
+        <div class="field">
+          <span class="field-label">Trigger</span>
+          <div class="seg-row-3" id="trigger-group">
+            <button type="button" class="pill-btn" data-trigger="IFVG">IFVG</button>
+            <button type="button" class="pill-btn active" data-trigger="CISD">CISD</button>
+            <button type="button" class="pill-btn" data-trigger="BOTH">BOTH</button>
+          </div>
+        </div>
+
+        <!-- Badges -->
+        <div class="field">
+          <span class="field-label">Badge เสริม (แตะเลือกได้มากกว่า 1 หรือไม่เลือกก็ได้)</span>
+          <div class="chips-wrap" id="badge-group">
+            <button type="button" class="pill-btn badge-chip" data-badge="Priority Pullback">Priority Pullback</button>
+            <button type="button" class="pill-btn badge-chip" data-badge="H1 Grade A">H1 Grade A</button>
+            <button type="button" class="pill-btn badge-chip" data-badge="IFVG Edge">IFVG Edge</button>
+          </div>
+        </div>
+
+        <!-- Entry / SL / TP -->
+        <div class="row-3">
+          <div class="field">
+            <label class="field-label" for="f-entry">Entry</label>
+            <input type="number" step="any" inputmode="decimal" id="f-entry" class="input-ctrl" placeholder="เช่น 2650.00" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="f-sl">SL</label>
+            <input type="number" step="any" inputmode="decimal" id="f-sl" class="input-ctrl" placeholder="เช่น 2645.00" />
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="f-tp">TP</label>
+              <button type="button" class="link-btn" id="btn-calc-4r">4R</button>
+            </div>
+            <input type="number" step="any" inputmode="decimal" id="f-tp" class="input-ctrl" placeholder="เช่น 2670.00" />
+          </div>
+        </div>
+
+        <!-- Lot & Planned Risk (USC) -->
+        <div class="row-2">
+          <div class="field">
+            <label class="field-label" for="f-lot">Lot</label>
+            <input type="number" step="0.01" min="0.01" inputmode="decimal" id="f-lot" class="input-ctrl" value="0.01" />
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="f-planned-risk">Planned Risk (USC)</label>
+              <button type="button" class="link-btn hidden" id="btn-reset-auto-risk">ออโต้ SL</button>
+            </div>
+            <input
+              type="number"
+              step="any"
+              min="0"
+              inputmode="decimal"
+              id="f-planned-risk"
+              class="input-ctrl"
+              placeholder="คำนวณจาก SL อัตโนมัติ"
+            />
+          </div>
+        </div>
+
+        <!-- Outcome -->
+        <div class="field">
+          <span class="field-label">ผลลัพธ์ (Outcome)</span>
+          <div class="seg-row-3" id="outcome-filled-group" style="margin-bottom: 6px;">
+            <button type="button" class="pill-btn out-win active" data-outcome="WIN">WIN</button>
+            <button type="button" class="pill-btn out-loss" data-outcome="LOSS">LOSS</button>
+            <button type="button" class="pill-btn out-news" data-outcome="NEWS_CLOSE">NEWS_CLOSE</button>
+          </div>
+          <div class="seg-row" id="outcome-exec-group">
+            <button type="button" class="pill-btn out-exec" data-outcome="MISSED_ENTRY">MISSED_ENTRY</button>
+            <button type="button" class="pill-btn out-exec" data-outcome="CANCELED">CANCELED</button>
+          </div>
+        </div>
+
+        <!-- Actual Net Profit/Loss (USC) & Instant Realized R -->
+        <div class="field" id="net-usc-section">
+          <div class="field-label-row">
+            <label class="field-label" for="f-net-usc">กำไร / ขาดทุนจริง (USC)</label>
+            <span class="card-subtitle">Realized R = Net USC ÷ Planned Risk USC</span>
+          </div>
+          <div class="net-r-grid">
+            <div class="net-input-group">
+              <button type="button" class="sign-toggle-btn" id="btn-flip-sign" title="สลับเครื่องหมายบวก/ลบ">±</button>
+              <input
+                type="number"
+                step="any"
+                id="f-net-usc"
+                class="input-ctrl"
+                placeholder="เช่น 20.00 หรือ -5.00"
+              />
+            </div>
+            <div class="realized-r-box">
+              <span class="realized-r-caption">Realized R อัตโนมัติ</span>
+              <span class="realized-r-val val-neutral" id="f-realized-r-preview">0.00 R</span>
+            </div>
+          </div>
+          <div class="quick-presets">
+            <button type="button" class="preset-chip" id="btn-preset-tp">+4R (TP)</button>
+            <button type="button" class="preset-chip" id="btn-preset-sl">-1R (SL)</button>
+            <button type="button" class="preset-chip" id="btn-preset-be">0.00 (เท่าทุน/ปิดหนีข่าว)</button>
+          </div>
+        </div>
+
+        <!-- Wait Minutes & Notes -->
+        <div class="row-2 row-2-stack-xs">
+          <div class="field">
+            <label class="field-label" for="f-wait-minutes">เวลารอติด Limit (นาที - ไม่บังคับ)</label>
+            <input
+              type="number"
+              step="any"
+              min="0"
+              inputmode="decimal"
+              id="f-wait-minutes"
+              class="input-ctrl"
+              placeholder="เช่น 26"
+            />
+          </div>
+          <div class="field">
+            <label class="field-label" for="f-notes">หมายเหตุ (ไม่บังคับ)</label>
+            <input
+              type="text"
+              id="f-notes"
+              class="input-ctrl"
+              placeholder="เช่น โดน Slippage ข่าวแดง, C1 MissedBoat"
+            />
+          </div>
+        </div>
+
+        <div class="form-error" id="form-error" role="alert"></div>
+
+        <div class="form-submit-row">
+          <button type="submit" class="btn btn-primary" id="btn-submit-trade">บันทึกผลการเทรด</button>
+          <button type="button" class="btn btn-ghost" id="btn-reset-form">ล้างฟอร์ม</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Trade History Log -->
+    <section class="card" aria-labelledby="history-heading">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="history-heading">ประวัติรายการบันทึก</h2>
+          <div class="card-subtitle" id="history-count-label">0 รายการ</div>
+        </div>
+        <div class="filter-inline">
+          <label for="filter-outcome">สถานะ:</label>
+          <select id="filter-outcome" class="select-compact">
+            <option value="ALL">ทั้งหมด</option>
+            <option value="FILLED">เฉพาะไม้ Filled</option>
+            <option value="WIN">WIN</option>
+            <option value="LOSS">LOSS</option>
+            <option value="NEWS_CLOSE">NEWS_CLOSE</option>
+            <option value="EXEC_ONLY">MISSED / CANCELED</option>
+          </select>
+        </div>
+      </div>
+      <div class="history-list" id="history-list"></div>
+    </section>
+
+    <!-- Backup, Sync & Export Section -->
+    <section class="card" id="backup-card" aria-labelledby="backup-heading">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title" id="backup-heading">สำรองข้อมูล &amp; ย้ายเครื่อง (iPhone / iPad / Mac)</h2>
+          <div class="card-subtitle">เก็บข้อมูลแยกขาดในเบราว์เซอร์ของคุณ พร้อมส่งออกไปวิเคราะห์ต่อใน Python</div>
+        </div>
+      </div>
+      <div class="backup-grid">
+        <button type="button" class="btn" id="btn-export-json">Export JSON (สำรองข้อมูล)</button>
+        <button type="button" class="btn" id="btn-import-json">Import JSON (นำเข้า/ย้ายเครื่อง)</button>
+        <button type="button" class="btn" id="btn-export-csv">Export CSV (วิเคราะห์ใน Python)</button>
+      </div>
+      <input type="file" id="file-import-json" accept=".json,application/json" class="hidden" />
+      <div class="storage-note">
+        <span>localStorage Key: <code class="key-pill">smc_v4_journal_v1</code> (แยกขาด 100% ไม่ชนแอปอื่น)</span>
+        <span id="storage-status-text">พร้อมใช้งาน</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal: Add / Edit Symbol -->
+  <div class="modal-backdrop" id="symbol-modal" role="dialog" aria-modal="true" aria-labelledby="symbol-modal-title">
+    <div class="modal-card">
+      <h3 class="modal-title" id="symbol-modal-title">เพิ่มคู่เงินใหม่ (Multi-Symbol Suite)</h3>
+      <p class="modal-desc" id="symbol-modal-desc">พิมพ์ชื่อสินทรัพย์ได้อย่างอิสระ (Forex, โลหะ, น้ำมัน ฯลฯ) หรือแตะ Preset เพื่อกรอกค่าเริ่มต้นเร็ว</p>
+
+      <div id="symbol-preset-wrap" style="margin-bottom: 12px;">
+        <div class="field-hint" style="margin-bottom: 6px;">Preset เลือกเร็ว:</div>
+        <div class="chips-wrap" id="symbol-preset-chips">
+          <button type="button" class="preset-chip" data-preset-sym="GBPJPY" data-preset-digits="3" data-preset-mult="6.5">GBPJPY</button>
+          <button type="button" class="preset-chip" data-preset-sym="EURJPY" data-preset-digits="3" data-preset-mult="6.5">EURJPY</button>
+          <button type="button" class="preset-chip" data-preset-sym="GBPUSD" data-preset-digits="5" data-preset-mult="1000">GBPUSD</button>
+          <button type="button" class="preset-chip" data-preset-sym="EURUSD" data-preset-digits="5" data-preset-mult="1000">EURUSD</button>
+          <button type="button" class="preset-chip" data-preset-sym="XTIUSD" data-preset-digits="2" data-preset-mult="1.0">XTIUSD</button>
+          <button type="button" class="preset-chip" data-preset-sym="USOIL" data-preset-digits="2" data-preset-mult="1.0">USOIL</button>
+          <button type="button" class="preset-chip" data-preset-sym="XAGUSD" data-preset-digits="3" data-preset-mult="50.0">XAGUSD</button>
+        </div>
+      </div>
+
+      <form id="symbol-form" class="form-grid" novalidate>
+        <input type="hidden" id="sym-edit-mode" value="add" />
+        <input type="hidden" id="sym-original-code" value="" />
+        <div class="field">
+          <label class="field-label" for="sym-code">ชื่อคู่เงิน / สินทรัพย์ (พิมพ์อิสระ)</label>
+          <input type="text" id="sym-code" class="input-ctrl" placeholder="เช่น GBPJPY, EURJPY, GBPUSD, EURUSD, XTIUSD" required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="sym-strategy">ชื่อกลยุทธ์ประจำคู่เงิน</label>
+          <input type="text" id="sym-strategy" class="input-ctrl" value="V4_London" placeholder="เช่น V4_London" required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="sym-mult">ตัวคูณ USC ต่อ 0.01 lot</label>
+          <input type="number" step="any" min="0.0001" inputmode="decimal" id="sym-mult" class="input-ctrl" value="1.0" />
+          <span class="field-hint">ใช้คำนวณ Planned Risk ตั้งต้น = |Entry - SL| × (Lot ÷ 0.01) × ตัวคูณ (พิมพ์แก้ทับรายไม้ได้เสมอ)</span>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label class="field-label" for="sym-digits">ทศนิยมราคา (Digits)</label>
+            <input type="number" step="1" min="0" max="8" inputmode="numeric" id="sym-digits" class="input-ctrl" value="2" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="sym-target">เป้าหมาย Trial (ไม้)</label>
+            <input type="number" step="1" min="1" inputmode="numeric" id="sym-target" class="input-ctrl" value="30" />
+          </div>
+        </div>
+        <div class="form-error" id="sym-form-error"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-danger btn-sm hidden" id="btn-delete-symbol" style="margin-right: auto;">ลบคู่เงิน</button>
+          <button type="button" class="btn btn-ghost" id="btn-close-symbol-modal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกคู่เงิน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Delete Symbol Confirmation -->
+  <div class="modal-backdrop" id="delete-symbol-modal" role="dialog" aria-modal="true" aria-labelledby="delete-symbol-modal-title">
+    <div class="modal-card">
+      <h3 class="modal-title" id="delete-symbol-modal-title">ยืนยันการลบคู่เงิน</h3>
+      <p class="modal-desc" id="delete-symbol-modal-desc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btn-cancel-delete-symbol">ยกเลิก</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-delete-symbol">ยืนยันลบคู่เงิน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Delete Trade Confirmation -->
+  <div class="modal-backdrop" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-card">
+      <h3 class="modal-title" id="delete-modal-title">ยืนยันการลบรายการ</h3>
+      <p class="modal-desc" id="delete-modal-desc">ต้องการลบรายการบันทึกนี้ใช่หรือไม่? การลบไม่สามารถย้อนกลับได้ (เว้นแต่มีไฟล์ Backup JSON)</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btn-cancel-delete">ยกเลิก</button>
+        <button type="button" class="btn btn-danger" id="btn-confirm-delete">ลบรายการ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Import JSON Mode Selection -->
+  <div class="modal-backdrop" id="import-modal" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="modal-card">
+      <h3 class="modal-title" id="import-modal-title">นำเข้าข้อมูล Backup JSON</h3>
+      <p class="modal-desc" id="import-modal-desc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btn-cancel-import">ยกเลิก</button>
+        <button type="button" class="btn" id="btn-import-replace">แทนที่ทั้งหมด (Replace)</button>
+        <button type="button" class="btn btn-primary" id="btn-import-merge">รวมข้อมูล (Merge)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function (root) {
+      "use strict";
+
+      /* =====================================================================
+       * 1. PURE CORE JOURNAL ENGINE (100% Deterministic, Headless-Testable)
+       * ===================================================================== */
+      var STORAGE_KEY = "smc_v4_journal_v1";
+      var SCHEMA_VERSION = 1;
+      var DEFAULT_FORWARD_TARGET = 30;
+
+      var ALLOWED_DIRECTIONS = ["BUY", "SELL"];
+      var ALLOWED_CONTEXT_SOURCES = ["H1_FVG", "H1_OB", "PD_Sweep", "H1_Sweep", "อื่นๆ"];
+      var ALLOWED_TRIGGERS = ["IFVG", "CISD", "BOTH"];
+      var ALLOWED_OUTCOMES = ["WIN", "LOSS", "NEWS_CLOSE", "MISSED_ENTRY", "CANCELED"];
+      var FILLED_OUTCOMES = ["WIN", "LOSS", "NEWS_CLOSE"];
+      var EXECUTION_ONLY_OUTCOMES = ["MISSED_ENTRY", "CANCELED"];
+
+      function roundNum(value, decimals) {
+        var num = Number(value);
+        if (!Number.isFinite(num)) return 0;
+        var d = typeof decimals === "number" ? decimals : 2;
+        var factor = Math.pow(10, d);
+        var sign = num < 0 ? -1 : 1;
+        var rounded = sign * (Math.round((Math.abs(num) + 1e-12) * factor) / factor);
+        return Object.is(rounded, -0) ? 0 : rounded;
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function isFilledOutcome(outcome) {
+        return FILLED_OUTCOMES.indexOf(String(outcome || "").toUpperCase()) !== -1;
+      }
+
+      function sanitizeSymbolCode(raw) {
+        var cleaned = String(raw == null ? "" : raw)
+          .trim()
+          .toUpperCase()
+          .replace(/[^A-Z0-9._\/\-]/g, "");
+        return cleaned;
+      }
+
+      function normalizeSymbolConfig(raw) {
+        if (!raw || typeof raw !== "object") {
+          throw new Error("ข้อมูลคู่เงินไม่ถูกต้อง");
+        }
+        var code = sanitizeSymbolCode(raw.symbol);
+        if (!code || code === "ALL" || !/[A-Z0-9]/.test(code) || code.length > 24) {
+          throw new Error("กรุณาระบุรหัสคู่เงินที่ถูกต้อง (เช่น XAUUSD, GBPJPY, EURJPY, XTIUSD)");
+        }
+        var strategy = String(raw.defaultStrategy == null ? "V4_London" : raw.defaultStrategy).trim();
+        if (!strategy) strategy = "V4_London";
+
+        var mult = raw.uscPerUnit001 === "" || raw.uscPerUnit001 == null ? 1.0 : Number(raw.uscPerUnit001);
+        if (!Number.isFinite(mult) || mult <= 0) {
+          throw new Error("ตัวคูณความเสี่ยง USC ต้องเป็นตัวเลขมากกว่า 0");
+        }
+
+        var digits = raw.digits === "" || raw.digits == null ? 2 : Number(raw.digits);
+        if (!Number.isFinite(digits) || digits < 0 || digits > 8) {
+          digits = 2;
+        } else {
+          digits = Math.round(digits);
+        }
+
+        var target = raw.targetTrades === "" || raw.targetTrades == null ? DEFAULT_FORWARD_TARGET : Number(raw.targetTrades);
+        if (!Number.isFinite(target) || target < 1) {
+          target = DEFAULT_FORWARD_TARGET;
+        } else {
+          target = Math.round(target);
+        }
+
+        return {
+          symbol: code,
+          defaultStrategy: strategy,
+          targetTrades: target,
+          uscPerUnit001: roundNum(mult, 6),
+          digits: digits
+        };
+      }
+
+      function createDefaultState() {
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          storageKey: STORAGE_KEY,
+          updatedAt: new Date().toISOString(),
+          nextSeq: 1,
+          symbols: [
+            {
+              symbol: "XAUUSD",
+              defaultStrategy: "V4_London",
+              targetTrades: DEFAULT_FORWARD_TARGET,
+              uscPerUnit001: 1.0,
+              digits: 2
+            }
+          ],
+          trades: []
+        };
+      }
+
+      function cloneState(state) {
+        return JSON.parse(JSON.stringify(state));
+      }
+
+      function getSymbolConfig(state, symbolCode) {
+        var code = sanitizeSymbolCode(symbolCode);
+        var list = (state && Array.isArray(state.symbols)) ? state.symbols : [];
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].symbol === code) return list[i];
+        }
+        return null;
+      }
+
+      function addOrUpdateSymbol(state, symbolInput, previousSymbolCode) {
+        var next = cloneState(state || createDefaultState());
+        var normalized = normalizeSymbolConfig(symbolInput);
+        var prevCode = previousSymbolCode ? sanitizeSymbolCode(previousSymbolCode) : "";
+
+        if (prevCode && prevCode !== normalized.symbol) {
+          var prevIdx = -1;
+          var conflictIdx = -1;
+          for (var i = 0; i < next.symbols.length; i++) {
+            if (next.symbols[i].symbol === prevCode) prevIdx = i;
+            if (next.symbols[i].symbol === normalized.symbol) conflictIdx = i;
+          }
+          if (prevIdx === -1) {
+            throw new Error("ไม่พบคู่เงินเดิมที่ต้องการแก้ไข (" + prevCode + ")");
+          }
+          if (conflictIdx !== -1) {
+            throw new Error("มีคู่เงิน " + normalized.symbol + " อยู่ในแอปแล้ว");
+          }
+          next.symbols[prevIdx] = normalized;
+          for (var t = 0; t < next.trades.length; t++) {
+            if (next.trades[t].symbol === prevCode) {
+              next.trades[t].symbol = normalized.symbol;
+            }
+          }
+          next.updatedAt = new Date().toISOString();
+          return next;
+        }
+
+        var existingIdx = -1;
+        for (var j = 0; j < next.symbols.length; j++) {
+          if (next.symbols[j].symbol === normalized.symbol) {
+            existingIdx = j;
+            break;
+          }
+        }
+        if (existingIdx >= 0) {
+          next.symbols[existingIdx] = normalized;
+        } else {
+          next.symbols.push(normalized);
+        }
+        next.updatedAt = new Date().toISOString();
+        return next;
+      }
+
+      function removeSymbol(state, symbolCode, options) {
+        var next = cloneState(state || createDefaultState());
+        var code = sanitizeSymbolCode(symbolCode);
+        var exists = next.symbols.some(function (s) { return s.symbol === code; });
+        if (!exists) {
+          throw new Error("ไม่พบคู่เงินที่ต้องการลบ");
+        }
+        if (next.symbols.length <= 1) {
+          throw new Error("ต้องมีคู่เงินอย่างน้อย 1 คู่เงินในระบบ");
+        }
+        var hasTrades = next.trades.some(function (t) { return t.symbol === code; });
+        var allowDeleteTrades = Boolean(options && options.deleteTrades);
+        if (hasTrades && !allowDeleteTrades) {
+          throw new Error("ไม่สามารถลบคู่เงินที่มีประวัติการเทรดอยู่ได้ (ลบรายการเทรดของคู่นี้ก่อน)");
+        }
+        next.symbols = next.symbols.filter(function (s) { return s.symbol !== code; });
+        if (hasTrades && allowDeleteTrades) {
+          next.trades = next.trades.filter(function (t) { return t.symbol !== code; });
+        }
+        next.updatedAt = new Date().toISOString();
+        return next;
+      }
+
+      function parseOptionalNumber(val) {
+        if (val === null || val === undefined) return null;
+        if (typeof val === "string") {
+          var trimmed = val.trim().replace(/,/g, "");
+          if (trimmed === "") return null;
+          var parsed = Number(trimmed);
+          return Number.isFinite(parsed) ? parsed : NaN;
+        }
+        if (typeof val === "number") {
+          return Number.isFinite(val) ? val : NaN;
+        }
+        return NaN;
+      }
+
+      function calculatePlannedRiskUsc(params) {
+        if (!params || typeof params !== "object") return null;
+        var entry = parseOptionalNumber(params.entry);
+        var sl = parseOptionalNumber(params.sl);
+        var lot = parseOptionalNumber(params.lot);
+        var mult = params.uscPerUnit001 == null ? 1.0 : Number(params.uscPerUnit001);
+        if (entry === null || sl === null || !Number.isFinite(entry) || !Number.isFinite(sl)) {
+          return null;
+        }
+        var dist = Math.abs(entry - sl);
+        if (dist <= 0) return 0;
+        var cleanLot = (lot !== null && Number.isFinite(lot) && lot > 0) ? lot : 0.01;
+        var cleanMult = (Number.isFinite(mult) && mult > 0) ? mult : 1.0;
+        var risk = dist * (cleanLot / 0.01) * cleanMult;
+        return roundNum(risk, 2);
+      }
+
+      function calculateRealizedR(netUsc, plannedRiskUsc, outcome) {
+        var cleanOutcome = String(outcome || "").toUpperCase();
+        if (!isFilledOutcome(cleanOutcome)) {
+          return null;
+        }
+        var net = parseOptionalNumber(netUsc);
+        var risk = parseOptionalNumber(plannedRiskUsc);
+        if (net === null || risk === null || !Number.isFinite(net) || !Number.isFinite(risk) || risk <= 0) {
+          return null;
+        }
+        return roundNum(net / risk, 4);
+      }
+
+      function normalizeTimestamp(rawTs) {
+        var s = String(rawTs == null ? "" : rawTs).trim();
+        if (!s) {
+          throw new Error("กรุณาระบุวันที่และเวลา");
+        }
+        var m = /^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?/.exec(s);
+        if (!m) {
+          var d = new Date(s);
+          if (Number.isNaN(d.getTime())) {
+            throw new Error("รูปแบบวันที่/เวลาไม่ถูกต้อง");
+          }
+          var pad = function (n) { return String(n).padStart(2, "0"); };
+          return (
+            d.getFullYear() + "-" +
+            pad(d.getMonth() + 1) + "-" +
+            pad(d.getDate()) + "T" +
+            pad(d.getHours()) + ":" +
+            pad(d.getMinutes())
+          );
+        }
+        var year = Number(m[1]);
+        var month = Number(m[2]);
+        var day = Number(m[3]);
+        var hour = Number(m[4]);
+        var minute = Number(m[5]);
+        if (month < 1 || month > 12 || day < 1 || day > 31 || hour > 23 || minute > 59) {
+          throw new Error("ค่าวันที่หรือเวลาอยู่นอกช่วงที่ถูกต้อง");
+        }
+        var calCheck = new Date(Date.UTC(year, month - 1, day));
+        if (
+          calCheck.getUTCFullYear() !== year ||
+          calCheck.getUTCMonth() !== month - 1 ||
+          calCheck.getUTCDate() !== day
+        ) {
+          throw new Error("วันที่ไม่มีอยู่จริงในปฏิทิน");
+        }
+        return m[1] + "-" + m[2] + "-" + m[3] + "T" + m[4] + ":" + m[5];
+      }
+
+      function timestampSortValue(ts) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?/.exec(String(ts || ""));
+        if (m) {
+          return Date.UTC(
+            Number(m[1]),
+            Number(m[2]) - 1,
+            Number(m[3]),
+            Number(m[4]),
+            Number(m[5]),
+            m[6] ? Number(m[6]) : 0
+          );
+        }
+        var parsed = Date.parse(String(ts || ""));
+        return Number.isFinite(parsed) ? parsed : 0;
+      }
+
+      function generateTradeId() {
+        var rand = Math.random().toString(36).slice(2, 8);
+        return "tr_" + Date.now().toString(36) + "_" + rand;
+      }
+
+      function validateAndCreateTrade(rawInput, state, existingTrade) {
+        if (!rawInput || typeof rawInput !== "object") {
+          throw new Error("ข้อมูลรายการเทรดไม่ถูกต้อง");
+        }
+
+        var symbol = sanitizeSymbolCode(rawInput.symbol);
+        if (!symbol || symbol === "ALL" || !/[A-Z0-9]/.test(symbol) || symbol.length > 24) {
+          throw new Error("กรุณาเลือกคู่เงิน (Symbol)");
+        }
+
+        var symCfg = getSymbolConfig(state, symbol);
+        var defaultStrategy = symCfg ? symCfg.defaultStrategy : "V4_London";
+        var strategy = String(
+          rawInput.strategy != null && String(rawInput.strategy).trim() !== ""
+            ? rawInput.strategy
+            : defaultStrategy
+        ).trim();
+
+        var timestamp = normalizeTimestamp(rawInput.timestamp);
+
+        var direction = String(rawInput.direction || "BUY").trim().toUpperCase();
+        if (ALLOWED_DIRECTIONS.indexOf(direction) === -1) {
+          throw new Error("ทิศทางต้องเป็น BUY หรือ SELL เท่านั้น");
+        }
+
+        var contextSource = String(rawInput.contextSource || "H1_FVG").trim();
+        if (ALLOWED_CONTEXT_SOURCES.indexOf(contextSource) === -1) {
+          throw new Error("Context Source ไม่ถูกต้อง: " + contextSource);
+        }
+
+        var trigger = String(rawInput.trigger || "CISD").trim().toUpperCase();
+        if (ALLOWED_TRIGGERS.indexOf(trigger) === -1) {
+          throw new Error("Trigger ต้องเป็น IFVG, CISD หรือ BOTH");
+        }
+
+        var rawBadges = Array.isArray(rawInput.badges) ? rawInput.badges : [];
+        var badges = [];
+        for (var i = 0; i < rawBadges.length; i++) {
+          var b = String(rawBadges[i] || "").trim();
+          if (b && badges.indexOf(b) === -1) {
+            badges.push(b);
+          }
+        }
+
+        var outcome = String(rawInput.outcome || "WIN").trim().toUpperCase();
+        if (ALLOWED_OUTCOMES.indexOf(outcome) === -1) {
+          throw new Error("ผลลัพธ์ (Outcome) ไม่ถูกต้อง: " + outcome);
+        }
+        var filled = isFilledOutcome(outcome);
+
+        var entry = parseOptionalNumber(rawInput.entry);
+        var sl = parseOptionalNumber(rawInput.sl);
+        var tp = parseOptionalNumber(rawInput.tp);
+
+        if (Number.isNaN(entry) || (entry !== null && entry <= 0)) {
+          throw new Error("ราคา Entry ต้องเป็นตัวเลขมากกว่า 0");
+        }
+        if (Number.isNaN(sl) || (sl !== null && sl <= 0)) {
+          throw new Error("ราคา SL ต้องเป็นตัวเลขมากกว่า 0");
+        }
+        if (Number.isNaN(tp) || (tp !== null && tp <= 0)) {
+          throw new Error("ราคา TP ต้องเป็นตัวเลขมากกว่า 0");
+        }
+
+        entry = entry !== null ? roundNum(entry, 8) : null;
+        sl = sl !== null ? roundNum(sl, 8) : null;
+        tp = tp !== null ? roundNum(tp, 8) : null;
+
+        if (entry !== null && entry <= 0) {
+          throw new Error("ราคา Entry ต้องเป็นตัวเลขมากกว่า 0");
+        }
+        if (sl !== null && sl <= 0) {
+          throw new Error("ราคา SL ต้องเป็นตัวเลขมากกว่า 0");
+        }
+        if (tp !== null && tp <= 0) {
+          throw new Error("ราคา TP ต้องเป็นตัวเลขมากกว่า 0");
+        }
+
+        if (entry !== null && sl !== null) {
+          if (entry === sl) {
+            throw new Error("ราคา Entry และ SL ต้องไม่เท่ากัน");
+          }
+          if (direction === "BUY" && sl >= entry) {
+            throw new Error("ฝั่ง BUY ราคา SL ต้องต่ำกว่า Entry (ตรวจสอบทิศทาง BUY/SELL)");
+          }
+          if (direction === "SELL" && sl <= entry) {
+            throw new Error("ฝั่ง SELL ราคา SL ต้องสูงกว่า Entry (ตรวจสอบทิศทาง BUY/SELL)");
+          }
+        }
+
+        if (entry !== null && tp !== null) {
+          if (direction === "BUY" && tp <= entry) {
+            throw new Error("ฝั่ง BUY ราคา TP ต้องสูงกว่า Entry");
+          }
+          if (direction === "SELL" && tp >= entry) {
+            throw new Error("ฝั่ง SELL ราคา TP ต้องต่ำกว่า Entry");
+          }
+        }
+
+        var lot = parseOptionalNumber(rawInput.lot);
+        if (lot === null) lot = 0.01;
+        if (Number.isNaN(lot) || lot <= 0) {
+          throw new Error("ขนาด Lot ต้องมากกว่า 0");
+        }
+        lot = roundNum(lot, 2);
+
+        var plannedRiskUsc = parseOptionalNumber(rawInput.plannedRiskUsc);
+        if (Number.isNaN(plannedRiskUsc) || (plannedRiskUsc !== null && plannedRiskUsc < 0)) {
+          throw new Error("Planned Risk (USC) ต้องเป็นตัวเลขที่ไม่ติดลบ");
+        }
+        if (plannedRiskUsc === null && entry !== null && sl !== null) {
+          plannedRiskUsc = calculatePlannedRiskUsc({
+            entry: entry,
+            sl: sl,
+            lot: lot,
+            uscPerUnit001: symCfg ? symCfg.uscPerUnit001 : 1.0
+          });
+        }
+
+        var netUsc = 0;
+        var realizedR = null;
+
+        if (filled) {
+          if (plannedRiskUsc === null || plannedRiskUsc <= 0) {
+            throw new Error("ไม้ที่ Filled ต้องระบุ Planned Risk (USC) มากกว่า 0 (หรือกรอก Entry และ SL ให้ครบ)");
+          }
+          plannedRiskUsc = roundNum(plannedRiskUsc, 2);
+          if (plannedRiskUsc <= 0) {
+            throw new Error("ไม้ที่ Filled ต้องระบุ Planned Risk (USC) มากกว่า 0");
+          }
+
+          var parsedNet = parseOptionalNumber(rawInput.netUsc);
+          if (parsedNet === null || Number.isNaN(parsedNet)) {
+            throw new Error("กรุณากรอกกำไร/ขาดทุนจริง (USC)");
+          }
+          if (outcome === "WIN" && parsedNet <= 0) {
+            throw new Error("ผลลัพธ์ WIN ต้องมีกำไรจริง > 0 USC (หากปิดเท่าทุน/หนีข่าวให้เลือก NEWS_CLOSE)");
+          }
+          if (outcome === "LOSS" && parsedNet >= 0) {
+            throw new Error("ผลลัพธ์ LOSS ต้องมียอดขาดทุนติดลบ < 0 USC (แตะปุ่ม ± เพื่อใส่เครื่องหมายลบ)");
+          }
+          netUsc = roundNum(parsedNet, 2);
+          realizedR = calculateRealizedR(netUsc, plannedRiskUsc, outcome);
+        } else {
+          plannedRiskUsc = (plannedRiskUsc !== null && plannedRiskUsc > 0) ? roundNum(plannedRiskUsc, 2) : null;
+          netUsc = 0;
+          realizedR = null;
+        }
+
+        var waitMinutes = parseOptionalNumber(rawInput.waitMinutes);
+        if (Number.isNaN(waitMinutes) || (waitMinutes !== null && waitMinutes < 0)) {
+          throw new Error("เวลารอติด Limit (นาที) ต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป");
+        }
+        if (waitMinutes !== null) {
+          waitMinutes = roundNum(waitMinutes, 1);
+        }
+
+        var notes = String(rawInput.notes == null ? "" : rawInput.notes).trim();
+        var nowMs = Date.now();
+
+        return {
+          id: existingTrade && existingTrade.id ? String(existingTrade.id) : (rawInput.id ? String(rawInput.id) : generateTradeId()),
+          seq: existingTrade && typeof existingTrade.seq === "number" ? existingTrade.seq : null,
+          timestamp: timestamp,
+          symbol: symbol,
+          strategy: strategy,
+          direction: direction,
+          contextSource: contextSource,
+          trigger: trigger,
+          badges: badges,
+          entry: entry,
+          sl: sl,
+          tp: tp,
+          lot: lot,
+          plannedRiskUsc: plannedRiskUsc,
+          outcome: outcome,
+          netUsc: netUsc,
+          realizedR: realizedR,
+          waitMinutes: waitMinutes,
+          notes: notes,
+          createdAt: existingTrade && existingTrade.createdAt ? existingTrade.createdAt : (rawInput.createdAt || nowMs),
+          updatedAt: nowMs
+        };
+      }
+
+      function upsertTrade(state, rawInput, editId) {
+        var next = cloneState(state || createDefaultState());
+        if (typeof next.nextSeq !== "number" || next.nextSeq < 1) {
+          next.nextSeq = next.trades.length + 1;
+        }
+
+        var existingIdx = -1;
+        var existingTrade = null;
+        var targetId = editId ? String(editId).trim() : "";
+        if (targetId) {
+          for (var i = 0; i < next.trades.length; i++) {
+            if (next.trades[i].id === targetId) {
+              existingIdx = i;
+              existingTrade = next.trades[i];
+              break;
+            }
+          }
+          if (existingIdx === -1) {
+            throw new Error("ไม่พบรายการที่ต้องการแก้ไข");
+          }
+        }
+
+        var trade = validateAndCreateTrade(rawInput, next, existingTrade);
+        if (!getSymbolConfig(next, trade.symbol)) {
+          next.symbols.push(
+            normalizeSymbolConfig({
+              symbol: trade.symbol,
+              defaultStrategy: trade.strategy || "V4_London",
+              targetTrades: DEFAULT_FORWARD_TARGET,
+              uscPerUnit001: 1.0,
+              digits: 2
+            })
+          );
+        }
+
+        if (existingIdx >= 0) {
+          if (trade.seq === null) trade.seq = existingIdx + 1;
+          next.trades[existingIdx] = trade;
+        } else {
+          trade.seq = next.nextSeq++;
+          next.trades.push(trade);
+        }
+
+        next.updatedAt = new Date().toISOString();
+        return { state: next, trade: trade };
+      }
+
+      function deleteTrade(state, tradeId) {
+        var next = cloneState(state || createDefaultState());
+        var idStr = String(tradeId || "");
+        var before = next.trades.length;
+        next.trades = next.trades.filter(function (t) { return t.id !== idStr; });
+        if (next.trades.length === before) {
+          throw new Error("ไม่พบรายการที่ต้องการลบ");
+        }
+        next.updatedAt = new Date().toISOString();
+        return next;
+      }
+
+      function sortTradesChronological(trades) {
+        return (trades || []).slice().sort(function (a, b) {
+          var ta = timestampSortValue(a.timestamp);
+          var tb = timestampSortValue(b.timestamp);
+          if (ta !== tb) return ta - tb;
+          var ca = Number(a.createdAt || 0);
+          var cb = Number(b.createdAt || 0);
+          if (ca !== cb) return ca - cb;
+          var sa = Number(a.seq || 0);
+          var sb = Number(b.seq || 0);
+          if (sa !== sb) return sa - sb;
+          return String(a.id || "").localeCompare(String(b.id || ""));
+        });
+      }
+
+      function filterTrades(trades, filters) {
+        var list = Array.isArray(trades) ? trades : [];
+        var f = filters || {};
+        var sym = f.symbol && f.symbol !== "ALL" ? sanitizeSymbolCode(f.symbol) : "ALL";
+        var strat = f.strategy && f.strategy !== "ALL" ? String(f.strategy).trim() : "ALL";
+        var outFilter = f.outcomeFilter ? String(f.outcomeFilter).toUpperCase() : "ALL";
+
+        return list.filter(function (t) {
+          if (sym !== "ALL" && t.symbol !== sym) return false;
+          if (strat !== "ALL" && t.strategy !== strat) return false;
+          if (outFilter === "FILLED") {
+            return isFilledOutcome(t.outcome);
+          }
+          if (outFilter === "EXEC_ONLY") {
+            return !isFilledOutcome(t.outcome);
+          }
+          if (outFilter !== "ALL" && t.outcome !== outFilter) {
+            return false;
+          }
+          return true;
+        });
+      }
+
+      function computeForwardProgress(state, symbolCode, strategyFilter) {
+        var symCfg = getSymbolConfig(state, symbolCode);
+        var code = symCfg ? symCfg.symbol : sanitizeSymbolCode(symbolCode);
+        var target = symCfg && symCfg.targetTrades ? symCfg.targetTrades : DEFAULT_FORWARD_TARGET;
+        var defaultStrategy = symCfg ? symCfg.defaultStrategy : "V4_London";
+        var filtered = filterTrades((state && state.trades) || [], {
+          symbol: code,
+          strategy: strategyFilter || "ALL",
+          outcomeFilter: "FILLED"
+        });
+        var filledCount = filtered.length;
+        var pct = target > 0 ? roundNum(Math.min(100, (filledCount / target) * 100), 1) : 0;
+        var rawPct = target > 0 ? roundNum((filledCount / target) * 100, 1) : 0;
+        return {
+          symbol: code,
+          defaultStrategy: defaultStrategy,
+          filledCount: filledCount,
+          targetTrades: target,
+          progressPct: pct,
+          rawProgressPct: rawPct,
+          completed: filledCount >= target,
+          label: code + ": " + filledCount + " / " + target + " ไม้ Filled"
+        };
+      }
+
+      function computeAllSymbolProgress(state, strategyFilter) {
+        var symbols = (state && Array.isArray(state.symbols)) ? state.symbols : [];
+        return symbols.map(function (s) {
+          return computeForwardProgress(state, s.symbol, strategyFilter);
+        });
+      }
+
+      function computeMetrics(trades) {
+        var chronological = sortTradesChronological(trades || []);
+        var totalSignals = chronological.length;
+        var filledTrades = [];
+        var missedCount = 0;
+        var canceledCount = 0;
+
+        for (var i = 0; i < chronological.length; i++) {
+          var tr = chronological[i];
+          if (isFilledOutcome(tr.outcome)) {
+            filledTrades.push(tr);
+          } else if (tr.outcome === "MISSED_ENTRY") {
+            missedCount++;
+          } else if (tr.outcome === "CANCELED") {
+            canceledCount++;
+          }
+        }
+
+        var filledCount = filledTrades.length;
+        var fillRatePct = totalSignals > 0 ? roundNum((filledCount / totalSignals) * 100, 1) : 0;
+
+        var winCount = 0;
+        var lossCount = 0;
+        var scratchCount = 0;
+        var newsCloseCount = 0;
+        var grossProfitExact = 0;
+        var grossLossExact = 0;
+        var cumRExact = 0;
+        var peakRExact = 0;
+        var maxDDExact = 0;
+        var currentLossStreak = 0;
+        var maxConsecutiveLosses = 0;
+        var netUscExact = 0;
+        var waitValues = [];
+
+        var equityCurve = [
+          {
+            index: 0,
+            tradeId: null,
+            timestamp: null,
+            symbol: null,
+            r: 0,
+            cumR: 0,
+            drawdownR: 0
+          }
+        ];
+
+        for (var j = 0; j < filledTrades.length; j++) {
+          var t = filledTrades[j];
+          var r = (typeof t.realizedR === "number" && Number.isFinite(t.realizedR))
+            ? t.realizedR
+            : (t.plannedRiskUsc > 0 ? (t.netUsc / t.plannedRiskUsc) : 0);
+
+          if (t.outcome === "NEWS_CLOSE") {
+            newsCloseCount++;
+          }
+
+          if (r > 0) {
+            winCount++;
+            grossProfitExact += r;
+            currentLossStreak = 0;
+          } else if (r < 0) {
+            lossCount++;
+            grossLossExact += Math.abs(r);
+            currentLossStreak++;
+            if (currentLossStreak > maxConsecutiveLosses) {
+              maxConsecutiveLosses = currentLossStreak;
+            }
+          } else {
+            scratchCount++;
+            currentLossStreak = 0;
+          }
+
+          cumRExact += r;
+          if (cumRExact > peakRExact) {
+            peakRExact = cumRExact;
+          }
+          var dd = peakRExact - cumRExact;
+          if (dd > maxDDExact) {
+            maxDDExact = dd;
+          }
+
+          netUscExact += Number(t.netUsc || 0);
+
+          if (t.waitMinutes !== null && t.waitMinutes !== undefined && Number.isFinite(Number(t.waitMinutes))) {
+            waitValues.push(Number(t.waitMinutes));
+          }
+
+          equityCurve.push({
+            index: j + 1,
+            tradeId: t.id,
+            timestamp: t.timestamp,
+            symbol: t.symbol,
+            r: roundNum(r, 4),
+            cumR: roundNum(cumRExact, 4),
+            drawdownR: roundNum(dd, 4)
+          });
+        }
+
+        var totalR = roundNum(cumRExact, 2);
+        var expectancyR = filledCount > 0 ? roundNum(cumRExact / filledCount, 2) : 0;
+        var winRatePct = filledCount > 0 ? roundNum((winCount / filledCount) * 100, 1) : 0;
+        var grossProfitR = roundNum(grossProfitExact, 2);
+        var grossLossR = roundNum(grossLossExact, 2);
+
+        var profitFactor = null;
+        var profitFactorLabel = "—";
+        if (grossLossExact > 1e-9) {
+          profitFactor = roundNum(grossProfitExact / grossLossExact, 2);
+          profitFactorLabel = profitFactor.toFixed(2);
+        } else if (grossProfitExact > 1e-9) {
+          profitFactor = Infinity;
+          profitFactorLabel = "∞";
+        } else if (filledCount > 0) {
+          profitFactor = 0;
+          profitFactorLabel = "0.00";
+        }
+
+        var avgWaitMinutes = null;
+        var medianWaitMinutes = null;
+        if (waitValues.length > 0) {
+          var sumW = 0;
+          for (var w = 0; w < waitValues.length; w++) sumW += waitValues[w];
+          avgWaitMinutes = roundNum(sumW / waitValues.length, 1);
+          var sortedW = waitValues.slice().sort(function (a, b) { return a - b; });
+          var mid = Math.floor(sortedW.length / 2);
+          medianWaitMinutes = sortedW.length % 2 === 1
+            ? roundNum(sortedW[mid], 1)
+            : roundNum((sortedW[mid - 1] + sortedW[mid]) / 2, 1);
+        }
+
+        return {
+          totalSignals: totalSignals,
+          filledCount: filledCount,
+          missedCount: missedCount,
+          canceledCount: canceledCount,
+          fillRatePct: fillRatePct,
+          winCount: winCount,
+          lossCount: lossCount,
+          scratchCount: scratchCount,
+          newsCloseCount: newsCloseCount,
+          totalR: totalR,
+          expectancyR: expectancyR,
+          winRatePct: winRatePct,
+          grossProfitR: grossProfitR,
+          grossLossR: grossLossR,
+          profitFactor: profitFactor,
+          profitFactorLabel: profitFactorLabel,
+          maxDrawdownR: roundNum(maxDDExact, 2),
+          peakR: roundNum(peakRExact, 2),
+          maxConsecutiveLosses: maxConsecutiveLosses,
+          netProfitUsc: roundNum(netUscExact, 2),
+          avgWaitMinutes: avgWaitMinutes,
+          medianWaitMinutes: medianWaitMinutes,
+          equityCurve: equityCurve
+        };
+      }
+
+      function buildEquitySvg(equityCurve) {
+        var pts = Array.isArray(equityCurve) ? equityCurve : [];
+        if (pts.length <= 1) {
+          return '<div class="chart-empty">ยังไม่มีไม้ที่ Filled ในมุมมองนี้ — บันทึกไม้แรกเพื่อแสดงกราฟ Equity Curve (หน่วย R)</div>';
+        }
+
+        var width = 640;
+        var height = 220;
+        var padLeft = 52;
+        var padRight = 18;
+        var padTop = 18;
+        var padBottom = 28;
+        var plotW = width - padLeft - padRight;
+        var plotH = height - padTop - padBottom;
+
+        var minVal = 0;
+        var maxVal = 0;
+        for (var i = 0; i < pts.length; i++) {
+          var v = Number(pts[i].cumR || 0);
+          if (v < minVal) minVal = v;
+          if (v > maxVal) maxVal = v;
+        }
+
+        var span = maxVal - minVal;
+        if (span < 1e-6) {
+          maxVal += 1.0;
+          minVal -= 1.0;
+          span = 2.0;
+        } else {
+          var margin = span * 0.12;
+          maxVal += margin;
+          minVal -= margin;
+          span = maxVal - minVal;
+        }
+
+        var xCount = pts.length - 1;
+        var mapX = function (idx) {
+          return roundNum(padLeft + (idx / xCount) * plotW, 2);
+        };
+        var mapY = function (val) {
+          return roundNum(padTop + ((maxVal - val) / span) * plotH, 2);
+        };
+
+        var zeroY = mapY(0);
+        var finalCumR = Number(pts[pts.length - 1].cumR || 0);
+        var strokeColor = finalCumR >= 0 ? "#10b981" : "#f43f5e";
+        var gradId = finalCumR >= 0 ? "eqGradPos" : "eqGradNeg";
+        var topStopOpacity = finalCumR >= 0 ? "0.30" : "0.02";
+        var bottomStopOpacity = finalCumR >= 0 ? "0.02" : "0.30";
+
+        var polyPoints = [];
+        var areaPoints = [mapX(0) + "," + zeroY];
+        for (var j = 0; j < pts.length; j++) {
+          var cx = mapX(j);
+          var cy = mapY(Number(pts[j].cumR || 0));
+          polyPoints.push(cx + "," + cy);
+          areaPoints.push(cx + "," + cy);
+        }
+        areaPoints.push(mapX(xCount) + "," + zeroY);
+
+        var gridLines = [];
+        var gridSteps = 4;
+        for (var g = 0; g <= gridSteps; g++) {
+          var gv = minVal + ((gridSteps - g) / gridSteps) * span;
+          var gy = mapY(gv);
+          var roundedGv = roundNum(gv, 1);
+          var label = (roundedGv > 0 ? "+" : "") + roundedGv.toFixed(1) + "R";
+          gridLines.push(
+            '<line x1="' + padLeft + '" y1="' + gy + '" x2="' + (width - padRight) + '" y2="' + gy + '" stroke="#1e293b" stroke-width="1" />' +
+            '<text x="' + (padLeft - 6) + '" y="' + (gy + 4) + '" fill="#64748b" font-size="11" text-anchor="end">' + label + '</text>'
+          );
+        }
+
+        var markerStep = pts.length > 50 ? Math.ceil(pts.length / 30) : 1;
+        var circles = [];
+        for (var k = 0; k < pts.length; k++) {
+          if (k !== 0 && k !== pts.length - 1 && (k % markerStep !== 0)) continue;
+          var mx = mapX(k);
+          var my = mapY(Number(pts[k].cumR || 0));
+          var rDot = (k === pts.length - 1) ? 4.2 : 2.8;
+          circles.push(
+            '<circle cx="' + mx + '" cy="' + my + '" r="' + rDot + '" fill="' + strokeColor + '" stroke="#0f172a" stroke-width="1.4" />'
+          );
+        }
+
+        var xLabels = [
+          '<text x="' + mapX(0) + '" y="' + (height - 7) + '" fill="#64748b" font-size="11" text-anchor="start">#0</text>',
+          '<text x="' + mapX(xCount) + '" y="' + (height - 7) + '" fill="#94a3b8" font-size="11" text-anchor="end">#' + xCount + ' ไม้</text>'
+        ];
+        if (xCount >= 4) {
+          var midIdx = Math.floor(xCount / 2);
+          xLabels.push(
+            '<text x="' + mapX(midIdx) + '" y="' + (height - 7) + '" fill="#64748b" font-size="11" text-anchor="middle">#' + midIdx + '</text>'
+          );
+        }
+
+        return (
+          '<svg class="equity-svg" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="Equity Curve in R">' +
+            '<defs>' +
+              '<linearGradient id="' + gradId + '" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="' + strokeColor + '" stop-opacity="' + topStopOpacity + '" />' +
+                '<stop offset="100%" stop-color="' + strokeColor + '" stop-opacity="' + bottomStopOpacity + '" />' +
+              '</linearGradient>' +
+            '</defs>' +
+            gridLines.join("") +
+            '<line x1="' + padLeft + '" y1="' + zeroY + '" x2="' + (width - padRight) + '" y2="' + zeroY + '" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,4" />' +
+            '<polygon points="' + areaPoints.join(" ") + '" fill="url(#' + gradId + ')" />' +
+            '<polyline points="' + polyPoints.join(" ") + '" fill="none" stroke="' + strokeColor + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />' +
+            circles.join("") +
+            xLabels.join("") +
+          '</svg>'
+        );
+      }
+
+      function serializeExportJson(state) {
+        var clean = sanitizeLoadedState(state || createDefaultState());
+        var payload = {
+          app: "smc-v4-multi-symbol-journal",
+          schemaVersion: SCHEMA_VERSION,
+          storageKey: STORAGE_KEY,
+          exportedAt: new Date().toISOString(),
+          symbols: clean.symbols,
+          trades: clean.trades
+        };
+        return JSON.stringify(payload, null, 2);
+      }
+
+      function escapeCsvCell(val) {
+        if (val === null || val === undefined) return "";
+        var str = String(val);
+        if (/^[=+\-@\t\r]/.test(str) && !/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(str)) {
+          str = "'" + str;
+        }
+        if (/[",\r\n]/.test(str)) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      }
+
+      function serializeExportCsv(trades) {
+        var headers = [
+          "id",
+          "timestamp",
+          "symbol",
+          "strategy",
+          "direction",
+          "context_source",
+          "trigger",
+          "badges",
+          "entry",
+          "sl",
+          "tp",
+          "lot",
+          "planned_risk_usc",
+          "outcome",
+          "is_filled",
+          "net_usc",
+          "realized_r",
+          "wait_minutes",
+          "notes"
+        ];
+        var ordered = sortTradesChronological(trades || []);
+        var lines = [headers.join(",")];
+
+        for (var i = 0; i < ordered.length; i++) {
+          var t = ordered[i];
+          var filled = isFilledOutcome(t.outcome);
+          var row = [
+            t.id,
+            t.timestamp,
+            t.symbol,
+            t.strategy,
+            t.direction,
+            t.contextSource,
+            t.trigger,
+            Array.isArray(t.badges) ? t.badges.join("|") : "",
+            t.entry !== null && t.entry !== undefined ? t.entry : "",
+            t.sl !== null && t.sl !== undefined ? t.sl : "",
+            t.tp !== null && t.tp !== undefined ? t.tp : "",
+            t.lot,
+            t.plannedRiskUsc !== null && t.plannedRiskUsc !== undefined ? t.plannedRiskUsc : "",
+            t.outcome,
+            filled ? "true" : "false",
+            filled ? t.netUsc : 0,
+            filled && t.realizedR !== null ? t.realizedR : "",
+            t.waitMinutes !== null && t.waitMinutes !== undefined ? t.waitMinutes : "",
+            t.notes || ""
+          ];
+          lines.push(row.map(escapeCsvCell).join(","));
+        }
+        return lines.join("\n");
+      }
+
+      function sanitizeLoadedState(rawObj) {
+        if (!rawObj || typeof rawObj !== "object" || Array.isArray(rawObj)) {
+          throw new Error("โครงสร้างไฟล์ JSON ไม่ถูกต้อง");
+        }
+        var base = createDefaultState();
+        var symbolsMap = {};
+        var cleanSymbols = [];
+
+        var rawSymbols = Array.isArray(rawObj.symbols) ? rawObj.symbols : [];
+        for (var i = 0; i < rawSymbols.length; i++) {
+          var normSym = normalizeSymbolConfig(rawSymbols[i]);
+          if (!symbolsMap[normSym.symbol]) {
+            symbolsMap[normSym.symbol] = normSym;
+            cleanSymbols.push(normSym);
+          }
+        }
+        if (cleanSymbols.length === 0) {
+          symbolsMap.XAUUSD = base.symbols[0];
+          cleanSymbols.push(base.symbols[0]);
+        }
+
+        if (rawObj.trades !== undefined && !Array.isArray(rawObj.trades)) {
+          throw new Error("รายการ trades ในไฟล์ JSON ต้องเป็น Array");
+        }
+        var rawTrades = Array.isArray(rawObj.trades) ? rawObj.trades : [];
+        var tempState = { symbols: cleanSymbols, trades: [] };
+        var cleanTrades = [];
+        var seenTradeIds = {};
+        var maxSeq = 0;
+
+        for (var j = 0; j < rawTrades.length; j++) {
+          var rt = rawTrades[j];
+          var validated = validateAndCreateTrade(rt, tempState, null);
+          while (seenTradeIds[validated.id]) {
+            validated.id = generateTradeId() + "_" + j;
+          }
+          seenTradeIds[validated.id] = true;
+          validated.seq = typeof rt.seq === "number" && rt.seq > 0 ? Math.round(rt.seq) : (j + 1);
+          if (validated.seq > maxSeq) maxSeq = validated.seq;
+          if (!symbolsMap[validated.symbol]) {
+            var autoSym = normalizeSymbolConfig({
+              symbol: validated.symbol,
+              defaultStrategy: validated.strategy || "V4_London",
+              targetTrades: DEFAULT_FORWARD_TARGET,
+              uscPerUnit001: 1.0,
+              digits: 2
+            });
+            symbolsMap[autoSym.symbol] = autoSym;
+            cleanSymbols.push(autoSym);
+          }
+          cleanTrades.push(validated);
+        }
+
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          storageKey: STORAGE_KEY,
+          updatedAt: new Date().toISOString(),
+          nextSeq: maxSeq + 1,
+          symbols: cleanSymbols,
+          trades: cleanTrades
+        };
+      }
+
+      function parseAndImportJson(currentState, jsonText, mode) {
+        var importMode = mode === "replace" ? "replace" : "merge";
+        var parsed;
+        try {
+          parsed = JSON.parse(String(jsonText || ""));
+        } catch (err) {
+          throw new Error("อ่านไฟล์ JSON ไม่สำเร็จ: รูปแบบ JSON ไม่ถูกต้อง");
+        }
+
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          throw new Error("ไฟล์ JSON ต้องเป็น Object ของสมุดบันทึก");
+        }
+        if (!Array.isArray(parsed.trades) && !Array.isArray(parsed.symbols)) {
+          throw new Error("ไม่พบข้อมูล symbols หรือ trades ในไฟล์ JSON นี้");
+        }
+
+        var incoming = sanitizeLoadedState(parsed);
+        if (importMode === "replace") {
+          return incoming;
+        }
+
+        var base = sanitizeLoadedState(currentState || createDefaultState());
+        var isUntouchedDefaultBase = (
+          base.trades.length === 0 &&
+          base.symbols.length === 1 &&
+          base.symbols[0].symbol === "XAUUSD" &&
+          base.symbols[0].defaultStrategy === "V4_London" &&
+          base.symbols[0].uscPerUnit001 === 1.0 &&
+          base.symbols[0].digits === 2 &&
+          base.symbols[0].targetTrades === DEFAULT_FORWARD_TARGET
+        );
+        var symByCode = {};
+        var mergedSymbols = [];
+
+        for (var i = 0; i < base.symbols.length; i++) {
+          symByCode[base.symbols[i].symbol] = i;
+          mergedSymbols.push(base.symbols[i]);
+        }
+        for (var j = 0; j < incoming.symbols.length; j++) {
+          var incSym = incoming.symbols[j];
+          if (symByCode[incSym.symbol] === undefined) {
+            symByCode[incSym.symbol] = mergedSymbols.length;
+            mergedSymbols.push(incSym);
+          } else if (isUntouchedDefaultBase && incSym.symbol === "XAUUSD") {
+            mergedSymbols[symByCode[incSym.symbol]] = incSym;
+          }
+        }
+
+        var tradeIdxById = {};
+        var mergedTrades = base.trades.slice();
+        var nextSeq = base.nextSeq || (mergedTrades.length + 1);
+
+        for (var k = 0; k < mergedTrades.length; k++) {
+          tradeIdxById[mergedTrades[k].id] = k;
+        }
+        for (var m = 0; m < incoming.trades.length; m++) {
+          var incTrade = cloneState(incoming.trades[m]);
+          if (tradeIdxById[incTrade.id] !== undefined) {
+            var idx = tradeIdxById[incTrade.id];
+            incTrade.seq = mergedTrades[idx].seq;
+            mergedTrades[idx] = incTrade;
+          } else {
+            incTrade.seq = nextSeq++;
+            tradeIdxById[incTrade.id] = mergedTrades.length;
+            mergedTrades.push(incTrade);
+          }
+        }
+
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          storageKey: STORAGE_KEY,
+          updatedAt: new Date().toISOString(),
+          nextSeq: nextSeq,
+          symbols: mergedSymbols,
+          trades: mergedTrades
+        };
+      }
+
+      function loadStateFromStorage(storage) {
+        var store = storage !== undefined ? storage : (typeof localStorage !== "undefined" ? localStorage : null);
+        if (!store) {
+          return { state: createDefaultState(), warning: "เบราว์เซอร์ไม่รองรับ localStorage (ทำงานในโหมดชั่วคราว)" };
+        }
+        try {
+          var raw = store.getItem(STORAGE_KEY);
+          if (!raw) {
+            var initial = createDefaultState();
+            store.setItem(STORAGE_KEY, JSON.stringify(initial));
+            return { state: initial, warning: null };
+          }
+          var parsed = JSON.parse(raw);
+          var clean = sanitizeLoadedState(parsed);
+          return { state: clean, warning: null };
+        } catch (err) {
+          return {
+            state: createDefaultState(),
+            warning: "ไม่สามารถอ่านข้อมูลเดิมจาก localStorage (" + (err && err.message ? err.message : "ข้อมูลเสียหาย") + ")"
+          };
+        }
+      }
+
+      function saveStateToStorage(storage, state) {
+        var store = storage !== undefined ? storage : (typeof localStorage !== "undefined" ? localStorage : null);
+        if (!store) return false;
+        var payload = JSON.stringify(state);
+        store.setItem(STORAGE_KEY, payload);
+        return true;
+      }
+
+      var Engine = {
+        STORAGE_KEY: STORAGE_KEY,
+        SCHEMA_VERSION: SCHEMA_VERSION,
+        DEFAULT_FORWARD_TARGET: DEFAULT_FORWARD_TARGET,
+        ALLOWED_DIRECTIONS: ALLOWED_DIRECTIONS,
+        ALLOWED_CONTEXT_SOURCES: ALLOWED_CONTEXT_SOURCES,
+        ALLOWED_TRIGGERS: ALLOWED_TRIGGERS,
+        ALLOWED_OUTCOMES: ALLOWED_OUTCOMES,
+        FILLED_OUTCOMES: FILLED_OUTCOMES,
+        EXECUTION_ONLY_OUTCOMES: EXECUTION_ONLY_OUTCOMES,
+        roundNum: roundNum,
+        escapeHtml: escapeHtml,
+        isFilledOutcome: isFilledOutcome,
+        sanitizeSymbolCode: sanitizeSymbolCode,
+        normalizeSymbolConfig: normalizeSymbolConfig,
+        createDefaultState: createDefaultState,
+        getSymbolConfig: getSymbolConfig,
+        addOrUpdateSymbol: addOrUpdateSymbol,
+        removeSymbol: removeSymbol,
+        calculatePlannedRiskUsc: calculatePlannedRiskUsc,
+        calculateRealizedR: calculateRealizedR,
+        normalizeTimestamp: normalizeTimestamp,
+        validateAndCreateTrade: validateAndCreateTrade,
+        upsertTrade: upsertTrade,
+        deleteTrade: deleteTrade,
+        sortTradesChronological: sortTradesChronological,
+        filterTrades: filterTrades,
+        computeForwardProgress: computeForwardProgress,
+        computeAllSymbolProgress: computeAllSymbolProgress,
+        computeMetrics: computeMetrics,
+        buildEquitySvg: buildEquitySvg,
+        serializeExportJson: serializeExportJson,
+        serializeExportCsv: serializeExportCsv,
+        parseAndImportJson: parseAndImportJson,
+        loadStateFromStorage: loadStateFromStorage,
+        saveStateToStorage: saveStateToStorage
+      };
+
+      root.SMCV4Journal = Engine;
+
+      /* =====================================================================
+       * 2. BROWSER MOBILE UI CONTROLLER (Auto-boots only when DOM is present)
+       * ===================================================================== */
+      if (typeof document === "undefined") {
+        return;
+      }
+
+      function nowLocalInputValue() {
+        var d = new Date();
+        var pad = function (n) { return String(n).padStart(2, "0"); };
+        return (
+          d.getFullYear() + "-" +
+          pad(d.getMonth() + 1) + "-" +
+          pad(d.getDate()) + "T" +
+          pad(d.getHours()) + ":" +
+          pad(d.getMinutes())
+        );
+      }
+
+      function formatSignedR(r) {
+        var n = roundNum(r, 2);
+        return (n > 0 ? "+" : "") + n.toFixed(2) + " R";
+      }
+
+      function formatSignedUsc(u) {
+        var n = roundNum(u, 2);
+        return (n > 0 ? "+" : "") + n.toFixed(2) + " USC";
+      }
+
+      function signClass(val) {
+        if (val > 1e-9) return "val-pos";
+        if (val < -1e-9) return "val-neg";
+        return "val-neutral";
+      }
+
+      function formatDisplayTimestamp(ts) {
+        return String(ts || "").replace("T", " ");
+      }
+
+      function initApp() {
+        var loaded = loadStateFromStorage();
+        var appState = loaded.state;
+        var activeSymbol = "ALL";
+        var activeStrategyFilter = "ALL";
+        var activeOutcomeFilter = "ALL";
+
+        var formDirection = "BUY";
+        var formContext = "H1_FVG";
+        var formTrigger = "CISD";
+        var formBadges = [];
+        var formOutcome = "WIN";
+        var plannedRiskManual = false;
+        var strategyManualEdit = false;
+
+        var pendingDeleteId = null;
+        var pendingDeleteSymbol = null;
+        var pendingImportText = null;
+        var toastTimer = null;
+
+        var el = function (id) { return document.getElementById(id); };
+
+        function showToast(msg) {
+          var t = el("app-toast");
+          if (!t) return;
+          t.textContent = msg;
+          t.classList.add("show");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            t.classList.remove("show");
+          }, 2800);
+        }
+
+        function persistState() {
+          try {
+            saveStateToStorage(undefined, appState);
+            el("storage-status-text").textContent = "บันทึกล่าสุด: " + new Date().toLocaleTimeString("th-TH");
+          } catch (err) {
+            el("storage-status-text").textContent = "เตือน: บันทึกลง localStorage ไม่สำเร็จ กรุณา Export JSON";
+            showToast("ไม่สามารถเขียน localStorage ได้ กรุณากด Export JSON สำรองข้อมูล");
+          }
+        }
+
+        function collectKnownStrategies() {
+          var list = [];
+          appState.symbols.forEach(function (s) {
+            if (s.defaultStrategy && list.indexOf(s.defaultStrategy) === -1) {
+              list.push(s.defaultStrategy);
+            }
+          });
+          appState.trades.forEach(function (t) {
+            if (t.strategy && list.indexOf(t.strategy) === -1) {
+              list.push(t.strategy);
+            }
+          });
+          return list;
+        }
+
+        function renderTabsAndFilters() {
+          if (activeSymbol !== "ALL" && !getSymbolConfig(appState, activeSymbol)) {
+            activeSymbol = "ALL";
+          }
+          var strategies = collectKnownStrategies();
+          if (activeStrategyFilter !== "ALL" && strategies.indexOf(activeStrategyFilter) === -1) {
+            activeStrategyFilter = "ALL";
+          }
+
+          var tabsContainer = el("symbol-tabs");
+          var allFilled = filterTrades(appState.trades, {
+            symbol: "ALL",
+            strategy: activeStrategyFilter,
+            outcomeFilter: "FILLED"
+          }).length;
+
+          var html = [];
+          html.push(
+            '<button type="button" role="tab" aria-selected="' + (activeSymbol === "ALL") + '" ' +
+            'class="tab-btn ' + (activeSymbol === "ALL" ? "active" : "") + '" data-tab-sym="ALL">' +
+            '<span>ภาพรวมพอร์ต</span>' +
+            '<span class="tab-count">' + allFilled + '</span>' +
+            '</button>'
+          );
+
+          appState.symbols.forEach(function (s) {
+            var prog = computeForwardProgress(appState, s.symbol, activeStrategyFilter);
+            var isAct = activeSymbol === s.symbol;
+            html.push(
+              '<button type="button" role="tab" aria-selected="' + isAct + '" ' +
+              'class="tab-btn ' + (isAct ? "active" : "") + '" data-tab-sym="' + escapeHtml(s.symbol) + '">' +
+              '<span>' + escapeHtml(s.symbol) + '</span>' +
+              '<span class="tab-count">' + prog.filledCount + '/' + prog.targetTrades + '</span>' +
+              '</button>'
+            );
+          });
+
+          html.push(
+            '<button type="button" class="tab-add-btn" id="btn-open-add-symbol">+ เพิ่มคู่เงิน</button>'
+          );
+          tabsContainer.innerHTML = html.join("");
+
+          var metaBox = el("symbol-meta-info");
+          if (activeSymbol === "ALL") {
+            metaBox.innerHTML =
+              '<span>คู่เงินทั้งหมด <strong>' + appState.symbols.length + '</strong> คู่</span>';
+          } else {
+            var symCfg = getSymbolConfig(appState, activeSymbol);
+            if (symCfg) {
+              metaBox.innerHTML =
+                '<span>คู่เงิน: <strong>' + escapeHtml(symCfg.symbol) + '</strong></span>' +
+                '<span class="strategy-tag-chip">กลยุทธ์เริ่มต้น: ' + escapeHtml(symCfg.defaultStrategy) + '</span>' +
+                '<span>ตัวคูณ: <strong>' + escapeHtml(symCfg.uscPerUnit001) + '</strong> USC / 0.01 lot</span>' +
+                '<button type="button" class="link-btn" id="btn-edit-active-symbol">ตั้งค่า / ลบคู่เงิน</button>';
+            }
+          }
+
+          var filterSelect = el("filter-strategy");
+          var optHtml = ['<option value="ALL">ทุกกลยุทธ์</option>'];
+          strategies.forEach(function (st) {
+            optHtml.push(
+              '<option value="' + escapeHtml(st) + '"' + (activeStrategyFilter === st ? " selected" : "") + '>' +
+              escapeHtml(st) + '</option>'
+            );
+          });
+          filterSelect.innerHTML = optHtml.join("");
+
+          var datalist = el("strategy-datalist");
+          datalist.innerHTML = strategies.map(function (st) {
+            return '<option value="' + escapeHtml(st) + '"></option>';
+          }).join("");
+
+          var formSymSelect = el("f-symbol");
+          var currentFormSym = formSymSelect.value;
+          formSymSelect.innerHTML = appState.symbols.map(function (s) {
+            return '<option value="' + escapeHtml(s.symbol) + '">' + escapeHtml(s.symbol) + '</option>';
+          }).join("");
+
+          if (currentFormSym && getSymbolConfig(appState, currentFormSym)) {
+            formSymSelect.value = currentFormSym;
+          } else if (activeSymbol !== "ALL" && getSymbolConfig(appState, activeSymbol)) {
+            formSymSelect.value = activeSymbol;
+          } else if (appState.symbols[0]) {
+            formSymSelect.value = appState.symbols[0].symbol;
+          }
+        }
+
+        function renderForwardProgress() {
+          var container = el("forward-progress-list");
+          var items = activeSymbol === "ALL"
+            ? computeAllSymbolProgress(appState, activeStrategyFilter)
+            : [computeForwardProgress(appState, activeSymbol, activeStrategyFilter)];
+
+          container.innerHTML = items.map(function (p) {
+            var clickable = activeSymbol === "ALL";
+            var doneCls = p.completed ? " done" : "";
+            var statusText = p.completed
+              ? (p.rawProgressPct.toFixed(0) + "% (ครบเป้าหมาย!)")
+              : (p.progressPct.toFixed(1) + "%");
+            return (
+              '<div class="progress-item' + (clickable ? " clickable" : "") + '" ' +
+              (clickable ? 'data-jump-sym="' + escapeHtml(p.symbol) + '"' : "") + '>' +
+                '<div class="progress-top">' +
+                  '<span class="progress-label">' + escapeHtml(p.label) + '</span>' +
+                  '<span class="progress-pct' + doneCls + '">' + escapeHtml(statusText) + '</span>' +
+                '</div>' +
+                '<div class="progress-track">' +
+                  '<div class="progress-fill' + doneCls + '" style="width: ' + p.progressPct + '%;"></div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join("");
+        }
+
+        function renderStatsAndChart() {
+          var scopedTrades = filterTrades(appState.trades, {
+            symbol: activeSymbol,
+            strategy: activeStrategyFilter,
+            outcomeFilter: "ALL"
+          });
+          var m = computeMetrics(scopedTrades);
+
+          var scopeSymText = activeSymbol === "ALL" ? "ภาพรวมพอร์ต" : activeSymbol;
+          var scopeStratText = activeStrategyFilter === "ALL" ? "ทุกกลยุทธ์" : activeStrategyFilter;
+          el("stats-scope-label").textContent = scopeSymText + " • " + scopeStratText;
+
+          var totalREl = el("stat-total-r");
+          totalREl.textContent = formatSignedR(m.totalR);
+          totalREl.className = "stat-value " + signClass(m.totalR);
+          el("stat-filled-sub").textContent = m.filledCount + " ไม้ Filled";
+
+          var expEl = el("stat-expectancy");
+          expEl.textContent = formatSignedR(m.expectancyR);
+          expEl.className = "stat-value " + signClass(m.expectancyR);
+
+          var wrEl = el("stat-winrate");
+          wrEl.textContent = m.winRatePct.toFixed(1) + "%";
+          wrEl.className = "stat-value " + (m.filledCount > 0 ? "val-neutral" : "val-neutral");
+          var scratchPart = m.scratchCount > 0 ? (" / เสมอ " + m.scratchCount) : "";
+          el("stat-wl-sub").textContent = "ชนะ " + m.winCount + " / แพ้ " + m.lossCount + scratchPart;
+
+          var pfEl = el("stat-pf");
+          pfEl.textContent = m.profitFactorLabel;
+          pfEl.className = "stat-value " + (
+            m.profitFactor === Infinity || (typeof m.profitFactor === "number" && m.profitFactor >= 1.0)
+              ? (m.grossProfitR > 0 ? "val-pos" : "val-neutral")
+              : (typeof m.profitFactor === "number" && m.filledCount > 0 ? "val-neg" : "val-neutral")
+          );
+          el("stat-pf-sub").textContent = "+" + m.grossProfitR.toFixed(2) + "R / -" + m.grossLossR.toFixed(2) + "R";
+
+          var ddEl = el("stat-max-dd");
+          ddEl.textContent = m.maxDrawdownR.toFixed(2) + " R";
+          ddEl.className = "stat-value " + (m.maxDrawdownR > 0 ? "val-neg" : "val-neutral");
+
+          el("stat-max-consec-loss").textContent = m.maxConsecutiveLosses + " ไม้";
+
+          var netEl = el("stat-net-usc");
+          netEl.textContent = formatSignedUsc(m.netProfitUsc);
+          netEl.className = "stat-value " + signClass(m.netProfitUsc);
+
+          el("stat-news-count").textContent = m.newsCloseCount + " ไม้";
+          el("stat-wait-sub").textContent = m.avgWaitMinutes !== null
+            ? ("เวลารอติดเฉลี่ย: " + m.avgWaitMinutes.toFixed(1) + " นาที")
+            : "เวลารอติดเฉลี่ย: —";
+
+          el("equity-peak-label").textContent =
+            "Peak: " + formatSignedR(m.peakR) + " • ปัจจุบัน: " + formatSignedR(m.totalR);
+          el("equity-chart-container").innerHTML = buildEquitySvg(m.equityCurve);
+
+          el("exec-total").textContent = String(m.totalSignals);
+          el("exec-filled").textContent = m.filledCount + " (" + m.fillRatePct.toFixed(1) + "%)";
+          el("exec-missed").textContent = String(m.missedCount);
+          el("exec-canceled").textContent = String(m.canceledCount);
+          el("exec-median-wait").textContent = m.medianWaitMinutes !== null
+            ? (m.medianWaitMinutes.toFixed(1) + " นาที")
+            : "—";
+        }
+
+        function renderHistoryList() {
+          var visibleTrades = filterTrades(appState.trades, {
+            symbol: activeSymbol,
+            strategy: activeStrategyFilter,
+            outcomeFilter: activeOutcomeFilter
+          });
+          var newestFirst = sortTradesChronological(visibleTrades).reverse();
+
+          el("history-count-label").textContent = newestFirst.length + " รายการ";
+          var listEl = el("history-list");
+
+          if (newestFirst.length === 0) {
+            listEl.innerHTML =
+              '<div class="chart-empty">ยังไม่มีรายการบันทึกในตัวกรองนี้</div>';
+            return;
+          }
+
+          listEl.innerHTML = newestFirst.map(function (t) {
+            var filled = isFilledOutcome(t.outcome);
+            var cardCls = t.outcome === "WIN"
+              ? "win"
+              : (t.outcome === "LOSS" ? "loss" : (t.outcome === "NEWS_CLOSE" ? "news" : "exec"));
+            var dirCls = t.direction === "BUY" ? "buy" : "sell";
+
+            var rText = filled && t.realizedR !== null
+              ? formatSignedR(t.realizedR)
+              : "ไม่นับ R";
+            var rColor = filled && t.realizedR !== null ? signClass(t.realizedR) : "val-neutral";
+            var uscText = filled
+              ? (formatSignedUsc(t.netUsc) + " (Risk " + Number(t.plannedRiskUsc).toFixed(2) + " USC)")
+              : "แยกสถิติ Execution";
+
+            var priceParts = [];
+            if (t.entry !== null) priceParts.push("Entry: " + t.entry);
+            if (t.sl !== null) priceParts.push("SL: " + t.sl);
+            if (t.tp !== null) priceParts.push("TP: " + t.tp);
+            priceParts.push("Lot: " + Number(t.lot).toFixed(2));
+            if (t.waitMinutes !== null && t.waitMinutes !== undefined) {
+              priceParts.push("รอติด: " + t.waitMinutes + " นาที");
+            }
+
+            var badgesHtml = (t.badges || []).map(function (b) {
+              return '<span class="mini-badge">' + escapeHtml(b) + '</span>';
+            }).join(" ");
+
+            var notesHtml = t.notes
+              ? '<div class="trade-notes">' + escapeHtml(t.notes) + '</div>'
+              : "";
+
+            return (
+              '<article class="trade-card ' + cardCls + '" data-trade-id="' + escapeHtml(t.id) + '">' +
+                '<div class="trade-top">' +
+                  '<div class="trade-id-group">' +
+                    '<span class="sym-pill">' + escapeHtml(t.symbol) + '</span>' +
+                    '<span class="dir-tag ' + dirCls + '">' + escapeHtml(t.direction) + '</span>' +
+                    '<span class="out-tag ' + escapeHtml(t.outcome) + '">' + escapeHtml(t.outcome) + '</span>' +
+                    '<span class="strategy-tag-chip">' + escapeHtml(t.strategy) + '</span>' +
+                  '</div>' +
+                  '<div class="trade-pnl">' +
+                    '<div class="trade-r ' + rColor + '">' + escapeHtml(rText) + '</div>' +
+                    '<div class="trade-usc">' + escapeHtml(uscText) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="trade-meta-row">' +
+                  '<span>Context: <strong>' + escapeHtml(t.contextSource) + '</strong></span>' +
+                  '<span>Trigger: <strong>' + escapeHtml(t.trigger) + '</strong></span>' +
+                  badgesHtml +
+                '</div>' +
+                '<div class="trade-meta-row">' +
+                  '<span>' + escapeHtml(priceParts.join(" • ")) + '</span>' +
+                '</div>' +
+                notesHtml +
+                '<div class="trade-bottom">' +
+                  '<span class="trade-time">' + escapeHtml(formatDisplayTimestamp(t.timestamp)) + '</span>' +
+                  '<div class="trade-actions">' +
+                    '<button type="button" class="btn btn-sm" data-action="edit" data-id="' + escapeHtml(t.id) + '">แก้ไข</button>' +
+                    '<button type="button" class="btn btn-danger btn-sm" data-action="delete" data-id="' + escapeHtml(t.id) + '">ลบ</button>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join("");
+        }
+
+        function syncStrategyBadgeFromSymbol() {
+          var sym = el("f-symbol").value;
+          var cfg = getSymbolConfig(appState, sym);
+          var defStrat = cfg ? cfg.defaultStrategy : "V4_London";
+          if (!strategyManualEdit && !el("f-edit-id").value) {
+            el("f-strategy").value = defStrat;
+          }
+          var shown = String(el("f-strategy").value || defStrat).trim() || defStrat;
+          el("f-strategy-badge").textContent = shown;
+        }
+
+        function recalcAutoPlannedRisk() {
+          if (plannedRiskManual) {
+            el("btn-reset-auto-risk").classList.remove("hidden");
+            updateRealizedRPreview();
+            return;
+          }
+          el("btn-reset-auto-risk").classList.add("hidden");
+          var sym = el("f-symbol").value;
+          var cfg = getSymbolConfig(appState, sym);
+          var computed = calculatePlannedRiskUsc({
+            entry: el("f-entry").value,
+            sl: el("f-sl").value,
+            lot: el("f-lot").value,
+            uscPerUnit001: cfg ? cfg.uscPerUnit001 : 1.0
+          });
+          if (computed !== null && computed > 0) {
+            el("f-planned-risk").value = computed.toFixed(2);
+          } else {
+            el("f-planned-risk").value = "";
+          }
+          updateRealizedRPreview();
+        }
+
+        function updateRealizedRPreview() {
+          var previewEl = el("f-realized-r-preview");
+          var netInput = el("f-net-usc");
+          var filled = isFilledOutcome(formOutcome);
+
+          if (!filled) {
+            netInput.disabled = true;
+            el("btn-flip-sign").disabled = true;
+            previewEl.textContent = "ไม่นับ R";
+            previewEl.className = "realized-r-val val-neutral";
+            return;
+          }
+
+          netInput.disabled = false;
+          el("btn-flip-sign").disabled = false;
+
+          var previewNet = netInput.value;
+          var parsedPreviewNet = parseOptionalNumber(previewNet);
+          if (formOutcome === "LOSS" && parsedPreviewNet !== null && Number.isFinite(parsedPreviewNet) && parsedPreviewNet > 0) {
+            previewNet = -Math.abs(parsedPreviewNet);
+          }
+
+          var r = calculateRealizedR(previewNet, el("f-planned-risk").value, formOutcome);
+          if (r === null) {
+            previewEl.textContent = "0.00 R";
+            previewEl.className = "realized-r-val val-neutral";
+            return;
+          }
+          previewEl.textContent = formatSignedR(r);
+          previewEl.className = "realized-r-val " + signClass(r);
+        }
+
+        function syncPillSelections() {
+          document.querySelectorAll("#direction-group [data-direction]").forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-direction") === formDirection);
+          });
+          document.querySelectorAll("#context-group [data-context]").forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-context") === formContext);
+          });
+          document.querySelectorAll("#trigger-group [data-trigger]").forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-trigger") === formTrigger);
+          });
+          document.querySelectorAll("#badge-group [data-badge]").forEach(function (btn) {
+            var b = btn.getAttribute("data-badge");
+            btn.classList.toggle("active", formBadges.indexOf(b) !== -1);
+          });
+          document.querySelectorAll("[data-outcome]").forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-outcome") === formOutcome);
+          });
+        }
+
+        function setFormError(msg) {
+          var box = el("form-error");
+          if (!msg) {
+            box.textContent = "";
+            box.classList.remove("visible");
+          } else {
+            box.textContent = msg;
+            box.classList.add("visible");
+          }
+        }
+
+        function resetForm() {
+          el("f-edit-id").value = "";
+          el("entry-form-card").classList.remove("editing-mode");
+          el("form-heading").textContent = "จดบันทึกผลการเทรดด่วน";
+          el("form-mode-subtitle").textContent = "ออกแบบสำหรับกรอกบนมือถือจบใน 15 วินาที";
+          el("btn-submit-trade").textContent = "บันทึกผลการเทรด";
+          el("btn-cancel-edit").classList.add("hidden");
+
+          el("f-timestamp").value = nowLocalInputValue();
+          if (activeSymbol !== "ALL" && getSymbolConfig(appState, activeSymbol)) {
+            el("f-symbol").value = activeSymbol;
+          } else if (appState.symbols[0]) {
+            el("f-symbol").value = appState.symbols[0].symbol;
+          }
+
+          strategyManualEdit = false;
+          el("strategy-edit-wrap").classList.add("hidden");
+          syncStrategyBadgeFromSymbol();
+
+          formDirection = "BUY";
+          formContext = "H1_FVG";
+          formTrigger = "CISD";
+          formBadges = [];
+          formOutcome = "WIN";
+          plannedRiskManual = false;
+
+          el("f-entry").value = "";
+          el("f-sl").value = "";
+          el("f-tp").value = "";
+          el("f-lot").value = "0.01";
+          el("f-planned-risk").value = "";
+          el("f-net-usc").value = "";
+          el("f-wait-minutes").value = "";
+          el("f-notes").value = "";
+          el("btn-reset-auto-risk").classList.add("hidden");
+
+          syncPillSelections();
+          updateRealizedRPreview();
+          setFormError("");
+        }
+
+        function loadTradeIntoForm(tradeId) {
+          var trade = null;
+          for (var i = 0; i < appState.trades.length; i++) {
+            if (appState.trades[i].id === tradeId) {
+              trade = appState.trades[i];
+              break;
+            }
+          }
+          if (!trade) return;
+
+          el("f-edit-id").value = trade.id;
+          el("entry-form-card").classList.add("editing-mode");
+          el("form-heading").textContent = "แก้ไขรายการบันทึก (" + trade.symbol + ")";
+          el("form-mode-subtitle").textContent = "ปรับปรุงข้อมูลแล้วกดอัปเดตรายการ";
+          el("btn-submit-trade").textContent = "อัปเดตรายการที่แก้ไข";
+          el("btn-cancel-edit").classList.remove("hidden");
+
+          el("f-timestamp").value = trade.timestamp;
+          el("f-symbol").value = trade.symbol;
+
+          var symCfg = getSymbolConfig(appState, trade.symbol);
+          var defStrat = symCfg ? symCfg.defaultStrategy : "V4_London";
+          el("f-strategy").value = trade.strategy;
+          strategyManualEdit = trade.strategy !== defStrat;
+          el("strategy-edit-wrap").classList.toggle("hidden", !strategyManualEdit);
+          el("f-strategy-badge").textContent = trade.strategy;
+
+          formDirection = trade.direction;
+          formContext = trade.contextSource;
+          formTrigger = trade.trigger;
+          formBadges = (trade.badges || []).slice();
+          formOutcome = trade.outcome;
+
+          el("f-entry").value = trade.entry !== null ? trade.entry : "";
+          el("f-sl").value = trade.sl !== null ? trade.sl : "";
+          el("f-tp").value = trade.tp !== null ? trade.tp : "";
+          el("f-lot").value = trade.lot;
+          el("f-planned-risk").value = trade.plannedRiskUsc !== null ? Number(trade.plannedRiskUsc).toFixed(2) : "";
+          var autoRiskForEdit = calculatePlannedRiskUsc({
+            entry: trade.entry,
+            sl: trade.sl,
+            lot: trade.lot,
+            uscPerUnit001: symCfg ? symCfg.uscPerUnit001 : 1.0
+          });
+          plannedRiskManual = trade.plannedRiskUsc !== null && (
+            autoRiskForEdit === null ||
+            autoRiskForEdit <= 0 ||
+            Math.abs(Number(trade.plannedRiskUsc) - autoRiskForEdit) > 1e-6
+          );
+          el("btn-reset-auto-risk").classList.toggle("hidden", !plannedRiskManual);
+
+          el("f-net-usc").value = isFilledOutcome(trade.outcome) ? trade.netUsc : "";
+          el("f-wait-minutes").value = trade.waitMinutes !== null && trade.waitMinutes !== undefined ? trade.waitMinutes : "";
+          el("f-notes").value = trade.notes || "";
+
+          syncPillSelections();
+          updateRealizedRPreview();
+          setFormError("");
+
+          el("entry-form-card").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function renderAll() {
+          renderTabsAndFilters();
+          syncStrategyBadgeFromSymbol();
+          renderForwardProgress();
+          renderStatsAndChart();
+          renderHistoryList();
+        }
+
+        /* Symbol Modal Helpers */
+        function syncPresetChipHighlight() {
+          var current = sanitizeSymbolCode(el("sym-code").value);
+          document.querySelectorAll("#symbol-preset-chips [data-preset-sym]").forEach(function (btn) {
+            btn.classList.toggle("active", btn.getAttribute("data-preset-sym") === current);
+          });
+        }
+
+        function openSymbolModal(mode, symCode) {
+          var modal = el("symbol-modal");
+          var errBox = el("sym-form-error");
+          errBox.textContent = "";
+          errBox.classList.remove("visible");
+
+          var codeInput = el("sym-code");
+          var delBtn = el("btn-delete-symbol");
+          var presetWrap = el("symbol-preset-wrap");
+
+          if (mode === "edit" && symCode) {
+            var cfg = getSymbolConfig(appState, symCode);
+            if (!cfg) return;
+            el("sym-edit-mode").value = "edit";
+            el("sym-original-code").value = cfg.symbol;
+            el("symbol-modal-title").textContent = "ตั้งค่าคู่เงิน " + cfg.symbol;
+            el("symbol-modal-desc").textContent = "แก้ไขชื่อคู่เงิน กลยุทธ์เริ่มต้น ตัวคูณ USC ต่อ 0.01 lot หรือลบคู่เงินนี้";
+            presetWrap.classList.add("hidden");
+            codeInput.value = cfg.symbol;
+            codeInput.disabled = false;
+            el("sym-strategy").value = cfg.defaultStrategy;
+            el("sym-mult").value = cfg.uscPerUnit001;
+            el("sym-digits").value = cfg.digits;
+            el("sym-target").value = cfg.targetTrades;
+
+            delBtn.classList.toggle("hidden", appState.symbols.length <= 1);
+          } else {
+            el("sym-edit-mode").value = "add";
+            el("sym-original-code").value = "";
+            el("symbol-modal-title").textContent = "+ เพิ่มคู่เงินใหม่ (Multi-Symbol Suite)";
+            el("symbol-modal-desc").textContent = "พิมพ์ชื่อสินทรัพย์ได้อย่างอิสระ (Forex, โลหะ, น้ำมัน ฯลฯ) หรือแตะ Preset เพื่อกรอกค่าเริ่มต้นเร็ว";
+            presetWrap.classList.remove("hidden");
+            codeInput.value = "";
+            codeInput.disabled = false;
+            el("sym-strategy").value = "V4_London";
+            el("sym-mult").value = "1.0";
+            el("sym-digits").value = "2";
+            el("sym-target").value = String(DEFAULT_FORWARD_TARGET);
+            delBtn.classList.add("hidden");
+          }
+
+          syncPresetChipHighlight();
+          modal.classList.add("open");
+          setTimeout(function () { codeInput.focus(); }, 60);
+        }
+
+        function closeSymbolModal() {
+          el("symbol-modal").classList.remove("open");
+        }
+
+        function triggerDownload(filename, content, mimeType) {
+          var blob = new Blob([content], { type: mimeType });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        }
+
+        /* Event Bindings */
+        el("btn-jump-form").addEventListener("click", function () {
+          el("entry-form-card").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        el("btn-jump-backup").addEventListener("click", function () {
+          el("backup-card").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        el("symbol-tabs").addEventListener("click", function (e) {
+          var addBtn = e.target.closest("#btn-open-add-symbol");
+          if (addBtn) {
+            openSymbolModal("add");
+            return;
+          }
+          var tab = e.target.closest("[data-tab-sym]");
+          if (!tab) return;
+          activeSymbol = tab.getAttribute("data-tab-sym") || "ALL";
+          if (!el("f-edit-id").value && activeSymbol !== "ALL") {
+            el("f-symbol").value = activeSymbol;
+            strategyManualEdit = false;
+            el("strategy-edit-wrap").classList.add("hidden");
+            syncStrategyBadgeFromSymbol();
+            recalcAutoPlannedRisk();
+          }
+          renderAll();
+        });
+
+        el("symbol-meta-info").addEventListener("click", function (e) {
+          if (e.target.closest("#btn-edit-active-symbol") && activeSymbol !== "ALL") {
+            openSymbolModal("edit", activeSymbol);
+          }
+        });
+
+        el("forward-progress-list").addEventListener("click", function (e) {
+          var row = e.target.closest("[data-jump-sym]");
+          if (!row) return;
+          var sym = row.getAttribute("data-jump-sym");
+          if (sym) {
+            activeSymbol = sym;
+            if (!el("f-edit-id").value) {
+              el("f-symbol").value = sym;
+              strategyManualEdit = false;
+              syncStrategyBadgeFromSymbol();
+              recalcAutoPlannedRisk();
+            }
+            renderAll();
+          }
+        });
+
+        el("filter-strategy").addEventListener("change", function (e) {
+          activeStrategyFilter = e.target.value || "ALL";
+          renderAll();
+        });
+
+        el("filter-outcome").addEventListener("change", function (e) {
+          activeOutcomeFilter = e.target.value || "ALL";
+          renderHistoryList();
+        });
+
+        /* Quick Entry Form Controls */
+        el("btn-now-ts").addEventListener("click", function () {
+          el("f-timestamp").value = nowLocalInputValue();
+        });
+
+        el("btn-form-add-symbol").addEventListener("click", function () {
+          openSymbolModal("add");
+        });
+
+        el("btn-form-edit-symbol").addEventListener("click", function () {
+          var selectedSym = el("f-symbol").value;
+          if (selectedSym && getSymbolConfig(appState, selectedSym)) {
+            openSymbolModal("edit", selectedSym);
+          }
+        });
+
+        el("f-symbol").addEventListener("change", function () {
+          var sym = el("f-symbol").value;
+          var cfg = getSymbolConfig(appState, sym);
+          if (!el("f-edit-id").value) {
+            strategyManualEdit = false;
+            el("strategy-edit-wrap").classList.add("hidden");
+          } else if (!strategyManualEdit) {
+            el("f-strategy").value = cfg ? cfg.defaultStrategy : "V4_London";
+          }
+          syncStrategyBadgeFromSymbol();
+          recalcAutoPlannedRisk();
+        });
+
+        el("btn-toggle-strategy-edit").addEventListener("click", function () {
+          var wrap = el("strategy-edit-wrap");
+          var willShow = wrap.classList.contains("hidden");
+          wrap.classList.toggle("hidden", !willShow);
+          if (willShow) {
+            strategyManualEdit = true;
+            el("f-strategy").focus();
+          }
+        });
+
+        el("f-strategy").addEventListener("input", function () {
+          strategyManualEdit = true;
+          var val = el("f-strategy").value.trim();
+          var symCfg = getSymbolConfig(appState, el("f-symbol").value);
+          el("f-strategy-badge").textContent = val || (symCfg ? symCfg.defaultStrategy : "V4_London");
+        });
+
+        el("direction-group").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-direction]");
+          if (!btn) return;
+          formDirection = btn.getAttribute("data-direction");
+          syncPillSelections();
+        });
+
+        el("context-group").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-context]");
+          if (!btn) return;
+          formContext = btn.getAttribute("data-context");
+          syncPillSelections();
+        });
+
+        el("trigger-group").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-trigger]");
+          if (!btn) return;
+          formTrigger = btn.getAttribute("data-trigger");
+          syncPillSelections();
+        });
+
+        el("badge-group").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-badge]");
+          if (!btn) return;
+          var b = btn.getAttribute("data-badge");
+          var idx = formBadges.indexOf(b);
+          if (idx === -1) formBadges.push(b);
+          else formBadges.splice(idx, 1);
+          syncPillSelections();
+        });
+
+        function handleOutcomeTap(e) {
+          var btn = e.target.closest("[data-outcome]");
+          if (!btn) return;
+          formOutcome = btn.getAttribute("data-outcome");
+          var netVal = parseOptionalNumber(el("f-net-usc").value);
+          if (formOutcome === "LOSS" && netVal !== null && Number.isFinite(netVal) && netVal > 0) {
+            el("f-net-usc").value = (-Math.abs(netVal)).toFixed(2);
+          } else if (formOutcome === "WIN" && netVal !== null && Number.isFinite(netVal) && netVal < 0) {
+            el("f-net-usc").value = Math.abs(netVal).toFixed(2);
+          }
+          syncPillSelections();
+          updateRealizedRPreview();
+        }
+
+        el("outcome-filled-group").addEventListener("click", handleOutcomeTap);
+        el("outcome-exec-group").addEventListener("click", handleOutcomeTap);
+
+        ["f-entry", "f-sl", "f-lot"].forEach(function (id) {
+          el(id).addEventListener("input", recalcAutoPlannedRisk);
+        });
+
+        el("btn-calc-4r").addEventListener("click", function () {
+          var entry = parseOptionalNumber(el("f-entry").value);
+          var sl = parseOptionalNumber(el("f-sl").value);
+          if (entry === null || sl === null || !Number.isFinite(entry) || !Number.isFinite(sl) || entry === sl) {
+            showToast("กรอก Entry และ SL ก่อนคำนวณ TP 4R");
+            return;
+          }
+          if (formDirection === "BUY" && sl >= entry) {
+            showToast("ฝั่ง BUY ราคา SL ต้องต่ำกว่า Entry");
+            return;
+          }
+          if (formDirection === "SELL" && sl <= entry) {
+            showToast("ฝั่ง SELL ราคา SL ต้องสูงกว่า Entry");
+            return;
+          }
+          var dist = Math.abs(entry - sl);
+          var symCfg = getSymbolConfig(appState, el("f-symbol").value);
+          var digits = symCfg ? symCfg.digits : 2;
+          var tp = formDirection === "BUY" ? (entry + 4.0 * dist) : (entry - 4.0 * dist);
+          if (tp > 0) {
+            el("f-tp").value = roundNum(tp, digits).toFixed(digits);
+          }
+        });
+
+        el("f-planned-risk").addEventListener("input", function () {
+          plannedRiskManual = el("f-planned-risk").value.trim() !== "";
+          el("btn-reset-auto-risk").classList.toggle("hidden", !plannedRiskManual);
+          updateRealizedRPreview();
+        });
+
+        el("btn-reset-auto-risk").addEventListener("click", function () {
+          plannedRiskManual = false;
+          recalcAutoPlannedRisk();
+        });
+
+        el("f-net-usc").addEventListener("input", updateRealizedRPreview);
+        el("f-net-usc").addEventListener("change", function () {
+          var v = parseOptionalNumber(el("f-net-usc").value);
+          if (formOutcome === "LOSS" && v !== null && Number.isFinite(v) && v > 0) {
+            el("f-net-usc").value = String(roundNum(-Math.abs(v), 4));
+            updateRealizedRPreview();
+          }
+        });
+
+        el("btn-flip-sign").addEventListener("click", function () {
+          var v = parseOptionalNumber(el("f-net-usc").value);
+          if (v === null || !Number.isFinite(v) || v === 0) return;
+          el("f-net-usc").value = String(roundNum(-v, 4));
+          updateRealizedRPreview();
+        });
+
+        el("btn-preset-tp").addEventListener("click", function () {
+          var risk = parseOptionalNumber(el("f-planned-risk").value);
+          if (risk === null || !Number.isFinite(risk) || risk <= 0) {
+            showToast("ระบุ Entry/SL หรือ Planned Risk ก่อนใช้ปุ่มลัด +4R");
+            return;
+          }
+          formOutcome = "WIN";
+          el("f-net-usc").value = roundNum(risk * 4.0, 2).toFixed(2);
+          syncPillSelections();
+          updateRealizedRPreview();
+        });
+
+        el("btn-preset-sl").addEventListener("click", function () {
+          var risk = parseOptionalNumber(el("f-planned-risk").value);
+          if (risk === null || !Number.isFinite(risk) || risk <= 0) {
+            showToast("ระบุ Entry/SL หรือ Planned Risk ก่อนใช้ปุ่มลัด -1R");
+            return;
+          }
+          formOutcome = "LOSS";
+          el("f-net-usc").value = (-roundNum(risk, 2)).toFixed(2);
+          syncPillSelections();
+          updateRealizedRPreview();
+        });
+
+        el("btn-preset-be").addEventListener("click", function () {
+          formOutcome = "NEWS_CLOSE";
+          el("f-net-usc").value = "0.00";
+          syncPillSelections();
+          updateRealizedRPreview();
+        });
+
+        el("btn-reset-form").addEventListener("click", resetForm);
+        el("btn-cancel-edit").addEventListener("click", resetForm);
+
+        el("trade-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          setFormError("");
+          var editId = el("f-edit-id").value.trim();
+          var sym = el("f-symbol").value;
+          var symCfg = getSymbolConfig(appState, sym);
+          var rawStratInput = el("f-strategy").value.trim();
+          var strategyVal = (strategyManualEdit || editId)
+            ? (rawStratInput || (symCfg ? symCfg.defaultStrategy : "V4_London"))
+            : (symCfg ? symCfg.defaultStrategy : "V4_London");
+
+          var netUscInputVal = el("f-net-usc").value;
+          var parsedNetForSubmit = parseOptionalNumber(netUscInputVal);
+          if (formOutcome === "LOSS" && parsedNetForSubmit !== null && Number.isFinite(parsedNetForSubmit) && parsedNetForSubmit > 0) {
+            netUscInputVal = String(roundNum(-Math.abs(parsedNetForSubmit), 4));
+            el("f-net-usc").value = netUscInputVal;
+          }
+
+          try {
+            var res = upsertTrade(
+              appState,
+              {
+                timestamp: el("f-timestamp").value,
+                symbol: sym,
+                strategy: strategyVal,
+                direction: formDirection,
+                contextSource: formContext,
+                trigger: formTrigger,
+                badges: formBadges,
+                entry: el("f-entry").value,
+                sl: el("f-sl").value,
+                tp: el("f-tp").value,
+                lot: el("f-lot").value,
+                plannedRiskUsc: el("f-planned-risk").value,
+                outcome: formOutcome,
+                netUsc: netUscInputVal,
+                waitMinutes: el("f-wait-minutes").value,
+                notes: el("f-notes").value
+              },
+              editId || null
+            );
+
+            appState = res.state;
+            persistState();
+            resetForm();
+            renderAll();
+            showToast(editId ? "อัปเดตรายการเรียบร้อยแล้ว" : "บันทึกผลการเทรดสำเร็จ");
+          } catch (err) {
+            setFormError(err && err.message ? err.message : "ข้อมูลไม่ถูกต้อง");
+          }
+        });
+
+        /* History Edit & Delete Delegation */
+        el("history-list").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-action]");
+          if (!btn) return;
+          var action = btn.getAttribute("data-action");
+          var id = btn.getAttribute("data-id");
+          if (!id) return;
+
+          if (action === "edit") {
+            loadTradeIntoForm(id);
+          } else if (action === "delete") {
+            pendingDeleteId = id;
+            el("delete-modal").classList.add("open");
+          }
+        });
+
+        el("btn-cancel-delete").addEventListener("click", function () {
+          pendingDeleteId = null;
+          el("delete-modal").classList.remove("open");
+        });
+
+        el("btn-confirm-delete").addEventListener("click", function () {
+          if (!pendingDeleteId) return;
+          try {
+            var deletingEdited = el("f-edit-id").value === pendingDeleteId;
+            appState = deleteTrade(appState, pendingDeleteId);
+            persistState();
+            if (deletingEdited) resetForm();
+            renderAll();
+            showToast("ลบรายการเรียบร้อยแล้ว");
+          } catch (err) {
+            showToast(err && err.message ? err.message : "ลบรายการไม่สำเร็จ");
+          } finally {
+            pendingDeleteId = null;
+            el("delete-modal").classList.remove("open");
+          }
+        });
+
+        /* Symbol Modal Events */
+        el("symbol-preset-chips").addEventListener("click", function (e) {
+          var chip = e.target.closest("[data-preset-sym]");
+          if (!chip || el("sym-code").disabled) return;
+          el("sym-code").value = chip.getAttribute("data-preset-sym") || "";
+          el("sym-digits").value = chip.getAttribute("data-preset-digits") || "2";
+          el("sym-mult").value = chip.getAttribute("data-preset-mult") || "1.0";
+          syncPresetChipHighlight();
+        });
+
+        el("sym-code").addEventListener("input", syncPresetChipHighlight);
+
+        el("btn-close-symbol-modal").addEventListener("click", closeSymbolModal);
+
+        el("symbol-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var errBox = el("sym-form-error");
+          errBox.textContent = "";
+          errBox.classList.remove("visible");
+
+          try {
+            var code = sanitizeSymbolCode(el("sym-code").value);
+            var isAdd = el("sym-edit-mode").value === "add";
+            var origCode = sanitizeSymbolCode(el("sym-original-code").value);
+            if (isAdd && getSymbolConfig(appState, code)) {
+              throw new Error("มีคู่เงิน " + code + " อยู่ในแอปแล้ว");
+            }
+            var rawDigits = parseOptionalNumber(el("sym-digits").value);
+            if (rawDigits !== null && (Number.isNaN(rawDigits) || rawDigits < 0 || rawDigits > 8)) {
+              throw new Error("ทศนิยมราคา (Digits) ต้องอยู่ระหว่าง 0 ถึง 8");
+            }
+            var rawTarget = parseOptionalNumber(el("sym-target").value);
+            if (rawTarget !== null && (Number.isNaN(rawTarget) || rawTarget < 1)) {
+              throw new Error("เป้าหมาย Trial (ไม้) ต้องเป็นตัวเลขตั้งแต่ 1 ขึ้นไป");
+            }
+            var wasSelectedInForm = Boolean(origCode && el("f-symbol").value === origCode);
+            appState = addOrUpdateSymbol(
+              appState,
+              {
+                symbol: code,
+                defaultStrategy: el("sym-strategy").value,
+                uscPerUnit001: el("sym-mult").value,
+                digits: rawDigits !== null ? Math.round(rawDigits) : 2,
+                targetTrades: rawTarget !== null ? Math.round(rawTarget) : DEFAULT_FORWARD_TARGET
+              },
+              isAdd ? null : origCode
+            );
+            if (isAdd || activeSymbol === origCode) {
+              activeSymbol = code;
+            }
+            persistState();
+            closeSymbolModal();
+            renderAll();
+            if (isAdd && !el("f-edit-id").value) {
+              el("f-symbol").value = code;
+              strategyManualEdit = false;
+              el("strategy-edit-wrap").classList.add("hidden");
+              syncStrategyBadgeFromSymbol();
+              recalcAutoPlannedRisk();
+            } else if (wasSelectedInForm) {
+              el("f-symbol").value = code;
+              if (!strategyManualEdit) {
+                var updatedSymCfg = getSymbolConfig(appState, code);
+                el("f-strategy").value = updatedSymCfg ? updatedSymCfg.defaultStrategy : "V4_London";
+              }
+              syncStrategyBadgeFromSymbol();
+              recalcAutoPlannedRisk();
+            }
+            showToast(isAdd ? ("เพิ่มคู่เงิน " + code + " สำเร็จ") : ("บันทึกตั้งค่า " + code + " แล้ว"));
+          } catch (err) {
+            errBox.textContent = err && err.message ? err.message : "ข้อมูลคู่เงินไม่ถูกต้อง";
+            errBox.classList.add("visible");
+          }
+        });
+
+        el("btn-delete-symbol").addEventListener("click", function () {
+          var origCode = sanitizeSymbolCode(el("sym-original-code").value || el("sym-code").value);
+          if (!origCode) return;
+          var tradeCount = appState.trades.filter(function (t) { return t.symbol === origCode; }).length;
+          pendingDeleteSymbol = origCode;
+          el("delete-symbol-modal-desc").textContent = tradeCount > 0
+            ? ("คู่เงิน " + origCode + " มีประวัติบันทึกอยู่ " + tradeCount + " รายการ หากลบคู่เงินนี้ ประวัติทั้ง " + tradeCount + " รายการของ " + origCode + " จะถูกลบด้วย ยืนยันหรือไม่?")
+            : ("ต้องการลบคู่เงิน " + origCode + " ออกจากระบบใช่หรือไม่?");
+          el("delete-symbol-modal").classList.add("open");
+        });
+
+        el("btn-cancel-delete-symbol").addEventListener("click", function () {
+          pendingDeleteSymbol = null;
+          el("delete-symbol-modal").classList.remove("open");
+        });
+
+        el("btn-confirm-delete-symbol").addEventListener("click", function () {
+          if (!pendingDeleteSymbol) return;
+          var codeToDelete = pendingDeleteSymbol;
+          try {
+            var editId = el("f-edit-id").value;
+            var editingDeletedSym = false;
+            if (editId) {
+              for (var i = 0; i < appState.trades.length; i++) {
+                if (appState.trades[i].id === editId && appState.trades[i].symbol === codeToDelete) {
+                  editingDeletedSym = true;
+                  break;
+                }
+              }
+            }
+            appState = removeSymbol(appState, codeToDelete, { deleteTrades: true });
+            if (activeSymbol === codeToDelete) {
+              activeSymbol = "ALL";
+            }
+            persistState();
+            el("delete-symbol-modal").classList.remove("open");
+            closeSymbolModal();
+            renderAll();
+            if (editingDeletedSym || !el("f-edit-id").value) {
+              resetForm();
+            }
+            showToast("ลบคู่เงิน " + codeToDelete + " แล้ว");
+          } catch (err) {
+            el("delete-symbol-modal").classList.remove("open");
+            var errBox = el("sym-form-error");
+            errBox.textContent = err && err.message ? err.message : "ลบคู่เงินไม่สำเร็จ";
+            errBox.classList.add("visible");
+          } finally {
+            pendingDeleteSymbol = null;
+          }
+        });
+
+        /* Backup: Export JSON / Import JSON / Export CSV */
+        el("btn-export-json").addEventListener("click", function () {
+          try {
+            var dateTag = new Date().toISOString().slice(0, 10);
+            var jsonStr = serializeExportJson(appState);
+            triggerDownload("smc_v4_journal_" + dateTag + ".json", jsonStr, "application/json;charset=utf-8");
+            showToast("ส่งออกไฟล์ JSON สำเร็จ (" + appState.trades.length + " รายการ)");
+          } catch (err) {
+            showToast(err && err.message ? err.message : "ส่งออกไฟล์ JSON ไม่สำเร็จ");
+          }
+        });
+
+        el("btn-export-csv").addEventListener("click", function () {
+          try {
+            var dateTag = new Date().toISOString().slice(0, 10);
+            var csvStr = serializeExportCsv(appState.trades);
+            triggerDownload("smc_v4_journal_" + dateTag + ".csv", csvStr, "text/csv;charset=utf-8");
+            showToast("ส่งออกไฟล์ CSV สำหรับ Python สำเร็จ (" + appState.trades.length + " รายการ)");
+          } catch (err) {
+            showToast(err && err.message ? err.message : "ส่งออกไฟล์ CSV ไม่สำเร็จ");
+          }
+        });
+
+        el("btn-import-json").addEventListener("click", function () {
+          var fileInput = el("file-import-json");
+          fileInput.value = "";
+          fileInput.click();
+        });
+
+        el("file-import-json").addEventListener("change", function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            var text = String(reader.result || "");
+            try {
+              var previewState = parseAndImportJson(createDefaultState(), text, "replace");
+              pendingImportText = text;
+              el("import-modal-desc").textContent =
+                "พบข้อมูล " + previewState.symbols.length + " คู่เงิน และ " + previewState.trades.length +
+                " รายการเทรด เลือกรูปแบบการนำเข้าข้อมูล:";
+              el("import-modal").classList.add("open");
+            } catch (err) {
+              pendingImportText = null;
+              showToast(err && err.message ? err.message : "ไฟล์ JSON ไม่ถูกต้อง");
+            } finally {
+              e.target.value = "";
+            }
+          };
+          reader.onerror = function () {
+            e.target.value = "";
+            showToast("อ่านไฟล์ไม่สำเร็จ");
+          };
+          reader.readAsText(file, "UTF-8");
+        });
+
+        function applyImport(mode) {
+          if (!pendingImportText) return;
+          try {
+            appState = parseAndImportJson(appState, pendingImportText, mode);
+            if (activeSymbol !== "ALL" && !getSymbolConfig(appState, activeSymbol)) {
+              activeSymbol = "ALL";
+            }
+            persistState();
+            renderAll();
+            resetForm();
+            showToast(
+              mode === "replace"
+                ? ("แทนที่ข้อมูลสำเร็จ (" + appState.trades.length + " รายการ)")
+                : ("รวมข้อมูลสำเร็จ (" + appState.trades.length + " รายการ)")
+            );
+          } catch (err) {
+            showToast(err && err.message ? err.message : "นำเข้าข้อมูลไม่สำเร็จ");
+          } finally {
+            pendingImportText = null;
+            el("import-modal").classList.remove("open");
+          }
+        }
+
+        el("btn-import-merge").addEventListener("click", function () { applyImport("merge"); });
+        el("btn-import-replace").addEventListener("click", function () { applyImport("replace"); });
+        el("btn-cancel-import").addEventListener("click", function () {
+          pendingImportText = null;
+          el("import-modal").classList.remove("open");
+        });
+
+        function dismissModalById(mid) {
+          el(mid).classList.remove("open");
+          if (mid === "delete-modal") pendingDeleteId = null;
+          if (mid === "delete-symbol-modal") pendingDeleteSymbol = null;
+          if (mid === "import-modal") pendingImportText = null;
+        }
+
+        /* Close modals when tapping backdrop or pressing Escape */
+        ["symbol-modal", "delete-symbol-modal", "delete-modal", "import-modal"].forEach(function (mid) {
+          el(mid).addEventListener("click", function (e) {
+            if (e.target === el(mid)) {
+              dismissModalById(mid);
+            }
+          });
+        });
+
+        if (typeof document.addEventListener === "function") {
+          document.addEventListener("keydown", function (e) {
+            if (e && e.key === "Escape") {
+              var order = ["delete-symbol-modal", "symbol-modal", "delete-modal", "import-modal"];
+              for (var i = 0; i < order.length; i++) {
+                if (el(order[i]).classList.contains("open")) {
+                  dismissModalById(order[i]);
+                  break;
+                }
+              }
+            }
+          });
+        }
+
+        /* Initial Boot */
+        if (loaded.warning) {
+          el("storage-status-text").textContent = loaded.warning;
+          showToast(loaded.warning);
+        }
+        renderAll();
+        resetForm();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })(typeof globalThis !== "undefined" ? globalThis : window);
+  </script>
+</body>
+</html>

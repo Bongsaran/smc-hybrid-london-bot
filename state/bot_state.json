@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "strategy": "V4_London",
+  "updated_at_utc": null,
+  "symbols": {
+    "XAUUSD": {
+      "trading_date_server": null,
+      "daily_trades": 0,
+      "daily_losses": 0,
+      "last_m15_bar_time": null,
+      "watch_state": 0,
+      "watch_source": null,
+      "ref_sweep_price": null,
+      "ref_sweep_time": null,
+      "watch_invalid": null,
+      "pending_order": null,
+      "active_trade": null
+    }
+  }
+}
