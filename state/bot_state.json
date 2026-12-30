@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
   "strategy": "V4_London",
-  "updated_at_utc": "2026-12-30T08:47:19Z",
+  "updated_at_utc": "2026-12-30T09:02:35Z",
   "symbols": {
     "XAUUSD": {
       "trading_date_server": "2026-12-30",
       "daily_trades": 0,
       "daily_losses": 0,
       "last_m15_bar_time": "2026-12-30T10:30:00+02:00",
-      "watch_state": -1,
-      "watch_source": "H1_Sweep",
-      "ref_sweep_price": 3558.22585,
-      "ref_sweep_time": "2026-12-30T10:45:00+02:00",
+      "watch_state": 0,
+      "watch_source": null,
+      "ref_sweep_price": null,
+      "ref_sweep_time": null,
       "watch_invalid": null,
       "pending_order": null,
       "active_trade": null
