@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "strategy": "V4_London",
-  "updated_at_utc": "2026-12-31T08:47:16Z",
+  "updated_at_utc": "2026-12-31T22:02:21Z",
   "symbols": {
     "XAUUSD": {
-      "trading_date_server": "2026-12-31",
+      "trading_date_server": "2027-01-01",
       "daily_trades": 0,
       "daily_losses": 0,
       "last_m15_bar_time": "2026-12-31T10:30:00+02:00",
